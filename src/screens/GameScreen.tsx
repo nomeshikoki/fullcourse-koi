@@ -5,7 +5,7 @@ import { failsCheckpoint, hearts, rawAffection, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
 import CharacterArt from '../components/CharacterArt';
 import TableArt, { TABLE_ITEM_NAME } from '../components/TableArt';
-import { Hearts, RichText, TimerBar } from '../components/ui';
+import { ConfirmDialog, Hearts, RichText, TimerBar } from '../components/ui';
 
 interface Props {
   character: CharacterData;
@@ -21,6 +21,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [feedback, setFeedback] = useState<AnswerRecord | null>(null);
   const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
+  const [quitAsk, setQuitAsk] = useState(false);
   const scene: SceneData = scenes[idx];
   const choices = useMemo(() => shuffle(scene.choices), [scene]);
   const showInner = save.innerVoiceUnlocked.includes(character.id);
@@ -56,7 +57,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   return (
     <div className="screen game">
       <header className="game-top">
-        <button className="icon-btn" onClick={() => { if (confirm('タイトルに戻りますか？（このプレイの記録は残りません）')) onQuit(); }} aria-label="タイトルに戻る">✕</button>
+        <button className="icon-btn" onClick={() => setQuitAsk(true)} aria-label="タイトルに戻る">✕</button>
         <div className="progress">
           <span className="progress-num">{scene.index}/{scenes.length}</span>
           <span className="progress-phase">{PHASE_LABEL[scene.phase]}・{scene.courseName}</span>
@@ -112,6 +113,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
           </>
         )}
       </section>
+      {quitAsk && <ConfirmDialog message="タイトルに戻りますか？このプレイの記録は残りません。" okLabel="タイトルに戻る" onOk={onQuit} onCancel={() => setQuitAsk(false)} />}
     </div>
   );
 }

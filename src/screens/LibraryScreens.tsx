@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Rank, SaveData } from '../types';
 import { CHARACTERS, ENCYCLOPEDIA, GLOSSARY, findScene } from '../data';
 import CharacterArt from '../components/CharacterArt';
-import { RichText } from '../components/ui';
+import { ConfirmDialog, RichText } from '../components/ui';
 import { Still } from './EndingReview';
 
 const Head = ({ title, onBack }: { title: string; onBack: () => void }) => (
@@ -134,6 +134,7 @@ export function SettingsScreen({ save, onChange, onReset, onBack }: {
   save: SaveData; onChange: (s: SaveData['settings']) => void; onReset: () => void; onBack: () => void;
 }) {
   const st = save.settings;
+  const [ask, setAsk] = useState(false);
   return (
     <div className="screen">
       <Head title="設定" onBack={onBack} />
@@ -155,9 +156,10 @@ export function SettingsScreen({ save, onChange, onReset, onBack }: {
         </label>
         <div className="setting-row">
           <span>セーブデータ<small>ギャラリー、図鑑、苦手リストがすべて消えます</small></span>
-          <button className="btn btn-danger btn-sm" onClick={() => { if (confirm('セーブデータをすべて削除しますか？この操作は取り消せません。')) onReset(); }}>削除</button>
+          <button className="btn btn-danger btn-sm" onClick={() => setAsk(true)}>削除</button>
         </div>
       </div>
+      {ask && <ConfirmDialog danger message="セーブデータをすべて削除しますか？この操作は取り消せません。" okLabel="削除する" onOk={() => { setAsk(false); onReset(); }} onCancel={() => setAsk(false)} />}
     </div>
   );
 }

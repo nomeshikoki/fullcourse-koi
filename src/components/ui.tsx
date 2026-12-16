@@ -116,3 +116,20 @@ export function TimerBar({ seconds, running, onTimeout }: { seconds: number; run
     </div>
   );
 }
+
+/* ---------- 確認ダイアログ ---------- */
+export function ConfirmDialog({ message, okLabel, danger, onOk, onCancel }: {
+  message: string; okLabel: string; danger?: boolean; onOk: () => void; onCancel: () => void;
+}) {
+  return (
+    <div className="sheet-backdrop center-modal" onClick={onCancel}>
+      <div className="dialog-box" role="alertdialog" aria-label={message} onClick={e => e.stopPropagation()}>
+        <p>{message}</p>
+        <div className="dialog-actions">
+          <button className="btn btn-ghost" onClick={onCancel}>キャンセル</button>
+          <button className={`btn ${danger ? 'btn-danger-fill' : 'btn-primary'}`} onClick={onOk}>{okLabel}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

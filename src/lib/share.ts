@@ -60,18 +60,20 @@ export async function makeShareImage(info: ShareInfo): Promise<Blob> {
   return new Promise(res => cv.toBlob(b => res(b!), 'image/png'));
 }
 
-export async function shareImage(blob: Blob, text: string): Promise<'shared' | 'downloaded'> {
+export async function shareImage(blob: Blob, text: string): Promise<boolean> {
   const file = new File([blob], 'fullcourse-koi-result.png', { type: 'image/png' });
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-  if (nav.canShare?.({ files: [file] })) {
-    try { await nav.share({ files: [file], text }); return 'shared'; } catch { /* キャンセルなど */ }
-  }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = file.name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-  return 'downloaded';
+  try {
+    if (nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], text }); return true; }
+  } catch { /* キャンセルや非対応 */ }
+  return false;
 }
+export const canShareFiles = () => {
+  try {
+    const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+    return !!nav.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] });
+  } catch { return false; }
+};
 
 export function xIntentUrl(text: string) {
   const url = location.origin + location.pathname;

@@ -219,3 +219,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .sheet-term { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--wine); }
 .sheet-reading { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-left: 10px; font-weight: 400; }
 .sheet p { margin: 0; }
+
+/* ---------- ダイアログ ---------- */
+.center-modal { align-items: center; padding: 16px; }
+.dialog-box { width: min(420px, 100%); background: var(--paper); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.35); max-height: 92dvh; overflow-y: auto; }
+.dialog-box p { margin: 0; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-danger-fill { background: #b3261e; border-color: #b3261e; color: #fff; }
+.share-img { width: 100%; border-radius: 10px; display: block; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

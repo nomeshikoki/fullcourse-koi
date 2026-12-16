@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { AnswerRecord, CharacterId, ParamKey, Rank, SaveData } from '../types';
 import { CHARACTERS, PARAM_TYPE, findScene } from '../data';
 import { GRADE_MARK } from '../lib/engine';
-import { makeShareImage, shareImage, xIntentUrl } from '../lib/share';
+import { canShareFiles, makeShareImage, shareImage, xIntentUrl } from '../lib/share';
 import CharacterArt from '../components/CharacterArt';
 import { Radar, RichText } from '../components/ui';
 
@@ -59,16 +59,18 @@ export function ReviewScreen({ result, save, onToggleWeak, onRetry, onTitle }: {
 }) {
   const ch = CHARACTERS.find(c => c.id === result.characterId)!;
   const misses = result.answers.filter(a => a.option.grade !== 'best');
-  const [shareMsg, setShareMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [img, setImg] = useState<{ blob: Blob; url: string } | null>(null);
   const typeName = PARAM_TYPE[result.dominant];
   const text = `「フルコースの恋、作法はひとくち分」で${ch.name}とのディナーはランク${result.rank}！ 私は「${typeName}」でした。`;
 
   const doShare = async () => {
-    setShareMsg('画像を作成中…');
+    setBusy(true);
     const blob = await makeShareImage({ characterName: ch.name, rank: result.rank, typeName, ratios: result.ratios });
-    const how = await shareImage(blob, text);
-    setShareMsg(how === 'shared' ? '共有しました' : '画像を保存しました。下のボタンからXに投稿できます');
+    setImg({ blob, url: URL.createObjectURL(blob) });
+    setBusy(false);
   };
+  const closeImg = () => { if (img) URL.revokeObjectURL(img.url); setImg(null); };
 
   return (
     <div className="screen review">
@@ -104,12 +106,22 @@ export function ReviewScreen({ result, save, onToggleWeak, onRetry, onTitle }: {
       })}
 
       <div className="review-actions">
-        <button className="btn" onClick={doShare}>結果をシェア画像にする</button>
-        {shareMsg && <p className="note">{shareMsg}</p>}
-        {shareMsg.startsWith('画像を保存') && <a className="btn btn-ghost" href={xIntentUrl(text)} target="_blank" rel="noreferrer">Xに投稿する</a>}
+        <button className="btn" disabled={busy} onClick={doShare}>{busy ? '画像を作成中…' : '結果をシェア画像にする'}</button>
         <button className="btn btn-primary" onClick={onRetry}>もう一度ディナーへ</button>
         <button className="btn btn-ghost" onClick={onTitle}>タイトルへ</button>
       </div>
+      {img && (
+        <div className="sheet-backdrop center-modal" onClick={closeImg}>
+          <div className="dialog-box share-box" onClick={e => e.stopPropagation()}>
+            <img src={img.url} alt={`${ch.name}とのディナー ランク${result.rank}の結果画像`} className="share-img" />
+            <p className="note">画像を長押し（右クリック）しても保存できます。</p>
+            {canShareFiles() && <button className="btn btn-primary" onClick={() => shareImage(img.blob, text)}>共有する</button>}
+            <a className="btn" href={img.url} download="fullcourse-koi-result.png">画像を保存</a>
+            <a className="btn btn-ghost" href={xIntentUrl(text)} target="_blank" rel="noreferrer">Xに投稿する（文章のみ）</a>
+            <button className="link-btn" onClick={closeImg}>閉じる</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
