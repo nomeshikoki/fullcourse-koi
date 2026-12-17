@@ -7,7 +7,7 @@ export const SCENARIOS: Partial<Record<CharacterId, SceneData[]>> = {
 
 export const ENDING_RULE: EndingRule = {
   initialAffection: 30,
-  checkpoint: { afterSceneIndex: 12, cThreshold: 39 },
+  checkpoint: { afterSceneIndex: 12, cThreshold: 44 },
   sThreshold: 90,
   aThreshold: 70,
   tieBreakOrder: ['consideration', 'composure', 'elegance'],
@@ -74,20 +74,20 @@ export const GLOSSARY: GlossaryEntry[] = [
 ];
 
 export const ENCYCLOPEDIA: EncyclopediaEntry[] = [
-  { id: 'seat', title: '上座と椅子の座り方', sceneId: 'mio_01_seat' },
-  { id: 'napkin', title: 'ナプキンの広げ方', sceneId: 'mio_02_napkin' },
-  { id: 'toast', title: '乾杯のしかた', sceneId: 'mio_03_toast' },
+  { id: 'seat', title: '上座と椅子の座り方', sceneId: 'mio_01a_seat' },
+  { id: 'napkin', title: 'ナプキンの広げ方', sceneId: 'mio_02a_napkin_when' },
+  { id: 'toast', title: 'グラスの持ち方と乾杯', sceneId: 'mio_03a_glass' },
   { id: 'talk', title: '食事中の会話', sceneId: 'mio_04_talk1' },
   { id: 'cutlery_order', title: 'カトラリーの順番', sceneId: 'mio_05_amuse' },
-  { id: 'bread', title: 'パンの食べ方', sceneId: 'mio_06_bread' },
-  { id: 'soup', title: 'スープの飲み方', sceneId: 'mio_07_soup' },
+  { id: 'bread', title: 'パンの食べ方', sceneId: 'mio_06a_bread_when' },
+  { id: 'soup', title: 'スープの飲み方', sceneId: 'mio_07a_soup_hot' },
   { id: 'dropped', title: '物を落としたとき', sceneId: 'mio_08_happening_napkin' },
   { id: 'fish', title: '魚料理のカトラリー', sceneId: 'mio_09_fish' },
   { id: 'sorbet', title: 'ソルベ（口直し）', sceneId: 'mio_10_sorbet' },
-  { id: 'meat', title: '肉の切り方と食事中のサイン', sceneId: 'mio_11_meat' },
+  { id: 'meat', title: '肉の切り方と食事中のサイン', sceneId: 'mio_11a_meat_cut' },
   { id: 'dessert', title: 'デザートのカトラリー', sceneId: 'mio_13_dessert' },
   { id: 'tasting', title: 'ワインのテイスティング', sceneId: 'mio_14_happening_wine' },
-  { id: 'leaving', title: '会計と退店', sceneId: 'mio_15_leave' },
+  { id: 'leaving', title: '会計と退店', sceneId: 'mio_15a_check' },
 ];
 
 export function allScenes(): SceneData[] {

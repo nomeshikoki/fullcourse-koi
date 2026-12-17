@@ -1,45 +1,31 @@
 [
   {
-    "id": "mio_01_seat",
     "index": 1,
     "phase": "intro",
     "courseName": "入店・着席",
     "type": "choice",
-    "promptText": "店に入ると、[[ギャルソン]]が窓際のテーブルへ案内してくれた。奥の壁側にはソファ席、通路側には椅子の席がある。",
     "backgroundId": "entrance",
     "encyclopediaId": "seat",
+    "id": "mio_01a_seat",
+    "promptText": "店に入ると、[[ギャルソン]]が窓際のテーブルへ案内してくれた。奥の壁側にはソファ席、通路側には椅子の席がある。澪さんにはどちらを勧める？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "澪さんにソファ席を勧め、自分は椅子の左側から座る",
-        "affection": 4,
+        "label": "奥のソファ席",
+        "affection": 2,
         "params": {
-          "consideration": 2,
-          "elegance": 1
+          "consideration": 2
         },
         "face": "smile",
         "reaction": "ありがとう。じゃあ、お言葉に甘えて。",
-        "innerVoice": "（自然に奥を譲ってくれた。こういうの、ちゃんとわかってる人なんだ）"
+        "innerVoice": "（自然に奥を譲ってくれた。わかってる人だ）"
       },
       {
         "id": "b",
-        "grade": "ok",
-        "label": "澪さんにソファ席を勧め、自分は椅子の右側から座る",
-        "affection": -2,
-        "params": {
-          "consideration": 1,
-          "elegance": -1
-        },
-        "face": "normal",
-        "reaction": "ありがとう。…あ、椅子、ちょっと窮屈そうだったね。",
-        "innerVoice": "（譲ってくれたのはうれしい。座り方は少しぎこちないかな）"
-      },
-      {
-        "id": "c",
         "grade": "bad",
-        "label": "澪さんに椅子の席を勧め、自分は奥のソファ席に座る",
-        "affection": -8,
+        "label": "通路側の椅子の席",
+        "affection": -9,
         "params": {
           "consideration": -2
         },
@@ -48,47 +34,135 @@
         "innerVoice": "（ソファ側を勧めてくれると思ってたな…）"
       }
     ],
-    "explain": "上座（奥の席・ソファ席）を相手に譲り、椅子の左側から座る",
-    "reason": "上座は入口から遠く落ち着ける席で、相手をもてなす気持ちが伝わる。西洋料理では椅子の左側から出入りするのが基本とされている"
+    "explain": "上座（入口から遠い奥の席・ソファ席）を相手に譲る",
+    "reason": "上座は入口から遠く、落ち着いて過ごせる席。相手をもてなす気持ちが伝わる"
   },
   {
-    "id": "mio_02_napkin",
-    "index": 2,
+    "index": 1,
     "phase": "intro",
-    "courseName": "ナプキン",
+    "courseName": "入店・着席",
     "type": "choice",
-    "promptText": "オーダーも済み、まもなく乾杯のシャンパーニュが来る。お皿の上のナプキンを膝に広げよう。",
-    "backgroundId": "table",
-    "encyclopediaId": "napkin",
+    "backgroundId": "entrance",
+    "encyclopediaId": "seat",
+    "id": "mio_01b_chair",
+    "promptText": "次は自分が座る番だ。椅子のどちら側から座る？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "二つ折りにして、輪（折り目）を手前にして膝に置く",
-        "affection": 5,
+        "label": "左側から",
+        "affection": 2,
         "params": {
-          "elegance": 2
+          "elegance": 1
         },
         "face": "smile",
-        "reaction": "ふふ、手慣れてるね。",
-        "innerVoice": "（タイミングも置き方も完璧。安心して食事できそう）"
+        "reaction": "（澪さんがにこっとうなずいた）",
+        "innerVoice": "（座り方もきれい）"
       },
       {
         "id": "b",
         "grade": "ok",
-        "label": "二つ折りにして、輪（折り目）を奥にして膝に置く",
-        "affection": -3,
+        "label": "右側から",
+        "affection": -2,
         "params": {
           "elegance": -1
         },
         "face": "normal",
-        "reaction": "準備ばっちりだね。",
+        "reaction": "（澪さんが少し首をかしげた）",
+        "innerVoice": "（右から入ると、ちょっと窮屈そう）"
+      }
+    ],
+    "explain": "椅子には左側から座る",
+    "reason": "西洋料理では、椅子の左側から出入りするのが基本とされている"
+  },
+  {
+    "index": 2,
+    "phase": "intro",
+    "courseName": "ナプキン",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "napkin",
+    "id": "mio_02a_napkin_when",
+    "promptText": "お皿の上に、きれいに折られたナプキンが置かれている。ナプキンはいつ広げる？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "オーダーが済んでから",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "じゃあ、乾杯しようか。",
+        "innerVoice": "（タイミングもちょうどいい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "席に着いてすぐ",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "もう準備ばっちりだね。",
+        "innerVoice": "（座ってすぐ広げると、少し急いでる感じに見えるかな）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "料理が運ばれてから",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんはもう膝に広げている）",
+        "innerVoice": "（料理が来る前に広げておくのが普通なんだけどな）"
+      }
+    ],
+    "explain": "ナプキンはオーダーが済んでから、料理が来る前に広げる",
+    "reason": "着席してすぐに広げると食事を急かしているように見える。料理が来てから慌てて広げるのも落ち着かない"
+  },
+  {
+    "index": 2,
+    "phase": "intro",
+    "courseName": "ナプキン",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "napkin",
+    "id": "mio_02b_napkin_how",
+    "promptText": "では、ナプキンをどう置く？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "二つ折りにして、輪を手前に",
+        "affection": 3,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "ふふ、手慣れてるね。",
+        "innerVoice": "（置き方も完璧。安心して食事できそう）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "二つ折りにして、輪を奥に",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんがちらりと膝元を見た）",
         "innerVoice": "（輪が奥だと、口を拭いた跡が見えちゃうんだけどな）"
       },
       {
         "id": "c",
         "grade": "bad",
-        "label": "服を汚さないよう、端をシャツの襟元に挟んでおく",
+        "label": "端をシャツの襟元に挟む",
         "affection": -8,
         "params": {
           "elegance": -2
@@ -98,26 +172,64 @@
         "innerVoice": "（子どもの食事みたい…言えないけど）"
       }
     ],
-    "explain": "オーダーが済んだら、二つ折りにして輪（折り目）を手前にして膝に置く",
-    "reason": "輪を手前にすると、口を拭くときに内側を使えて、汚れが外から見えない。襟元に挟むのは子どもの食事のように見えるため避ける"
+    "explain": "二つ折りにして、輪（折り目）を手前にして膝に置く",
+    "reason": "輪を手前にすると、口を拭くときに内側を使えて汚れが外から見えない。襟元に挟むのは子どもの食事のように見える"
   },
   {
-    "id": "mio_03_toast",
     "index": 3,
     "phase": "appetizer",
     "courseName": "乾杯",
     "type": "choice",
-    "promptText": "細く繊細なグラスに、シャンパーニュが注がれた。澪さんがグラスを手に取る。",
     "backgroundId": "table",
     "encyclopediaId": "toast",
+    "id": "mio_03a_glass",
+    "promptText": "細く繊細なグラスに、シャンパーニュが注がれた。グラスはどこを持つ？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "グラスを目の高さに軽く掲げて、乾杯する",
-        "affection": 4,
+        "label": "脚（ステム）の部分",
+        "affection": 2,
         "params": {
-          "elegance": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "きれいな泡だね。",
+        "innerVoice": "（持ち方がきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "丸いふくらみの部分",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんは脚の部分を持っている）",
+        "innerVoice": "（手の温度でぬるくなっちゃうかも）"
+      }
+    ],
+    "explain": "脚つきのグラスは、脚（ステム）を持つのが一般的",
+    "reason": "ふくらみを持つと手の温度で飲み物がぬるくなり、指の跡もつきやすい。国や店によっては気にしないこともある"
+  },
+  {
+    "index": 3,
+    "phase": "appetizer",
+    "courseName": "乾杯",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "toast",
+    "id": "mio_03b_toast",
+    "promptText": "澪さんがグラスを手に取った。乾杯はどうする？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "目の高さに軽く掲げる",
+        "affection": 2,
+        "params": {
+          "elegance": 1,
           "composure": 1
         },
         "face": "smile",
@@ -127,8 +239,8 @@
       {
         "id": "b",
         "grade": "bad",
-        "label": "グラスの縁どうしを軽く合わせて、乾杯する",
-        "affection": -7,
+        "label": "縁どうしを軽く合わせる",
+        "affection": -9,
         "params": {
           "elegance": -2
         },
@@ -146,14 +258,14 @@
     "phase": "appetizer",
     "courseName": "会話①",
     "type": "conversation",
-    "promptText": "「このお店、前から来てみたかったんだ」と澪さんが店内を見回している。何と返そう？",
+    "promptText": "「このお店、前から来てみたかったんだ」と澪さんが店内を見回している。何と返す？",
     "backgroundId": "table",
     "encyclopediaId": "talk",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "「照明がやわらかくて、落ち着く雰囲気ですね」",
+        "label": "「落ち着く雰囲気ですね」",
         "affection": 4,
         "params": {
           "composure": 1
@@ -165,7 +277,7 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "「緊張して、味がわかるか少し心配です」",
+        "label": "「緊張して、味がわかるか心配です」",
         "affection": 1,
         "params": {
           "composure": -1
@@ -177,7 +289,7 @@
       {
         "id": "c",
         "grade": "bad",
-        "label": "「こういうお店って、やっぱりお値段もすごいんでしょうね」",
+        "label": "「お値段もすごいんでしょうね」",
         "affection": -7,
         "params": {
           "composure": -2
@@ -312,22 +424,22 @@
     "reason": "料理が出てくる順番に合わせて、外側から並べられているため"
   },
   {
-    "id": "mio_06_bread",
     "index": 6,
     "phase": "appetizer",
     "courseName": "パン",
     "type": "choice",
-    "promptText": "焼きたてのパンがパン皿に置かれた。バターも添えてある。前菜はまだ来ていない。",
     "backgroundId": "table",
     "encyclopediaId": "bread",
+    "id": "mio_06a_bread_when",
+    "promptText": "焼きたてのパンがパン皿に置かれた。前菜はまだ来ていない。いつ食べ始める？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "前菜が来るのを待って、一口大にちぎって食べる",
-        "affection": 5,
+        "label": "前菜が来てから",
+        "affection": 2,
         "params": {
-          "elegance": 2
+          "elegance": 1
         },
         "face": "smile",
         "reaction": "このお店のパン、楽しみだね。",
@@ -336,48 +448,86 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "温かいうちに、一口大にちぎって食べ始める",
-        "affection": -3,
+        "label": "温かいうちに、すぐ",
+        "affection": -2,
         "params": {
           "elegance": -1
         },
         "face": "normal",
         "reaction": "パン、おいしいよね。",
         "innerVoice": "（お腹すいてたのかな。前菜まで待てばいいのに）"
+      }
+    ],
+    "explain": "パンは料理が出てから食べ始める",
+    "reason": "パンは料理の合間の口直しや、ソースをぬぐうためのもの"
+  },
+  {
+    "index": 6,
+    "phase": "appetizer",
+    "courseName": "パン",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "bread",
+    "id": "mio_06b_bread_how",
+    "promptText": "前菜が運ばれてきた。パンはどう食べる？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "一口分ちぎって、そこにバターを塗る",
+        "affection": 3,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "バターもおいしい。",
+        "innerVoice": "（食べ方がきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "全体にバターを塗ってから、ちぎる",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんは一口ずつ塗っている）",
+        "innerVoice": "（先に全部塗ると、手がべたべたになっちゃうよ）"
       },
       {
         "id": "c",
         "grade": "bad",
-        "label": "半分に割って断面にバターを塗り、そのまま食べる",
+        "label": "半分に割って、そのままかじる",
         "affection": -8,
         "params": {
           "elegance": -2
         },
         "face": "troubled",
         "reaction": "…パン、豪快にいくね。",
-        "innerVoice": "（ちぎった分ずつ塗るものなんだけどな…）"
+        "innerVoice": "（ここ、フレンチのお店なんだけどな…）"
       }
     ],
-    "explain": "パンは料理が出てから、一口大にちぎり、その分だけバターを塗って食べる",
-    "reason": "パンは料理の合間の口直しや、ソースをぬぐうためのもの。大きいまま塗ってかじると、くずが散りやすく見た目もよくない"
+    "explain": "パンは一口大にちぎり、その分だけバターを塗って食べる",
+    "reason": "大きいままかじるとくずが散りやすい。先に全体に塗ると手が汚れやすい"
   },
   {
-    "id": "mio_07_soup",
     "index": 7,
     "phase": "main",
     "courseName": "スープ",
     "type": "choice",
-    "promptText": "湯気の立つ[[ポタージュ]]が運ばれてきた。かなり熱そうだ。",
     "backgroundId": "table",
     "encyclopediaId": "soup",
+    "id": "mio_07a_soup_hot",
+    "promptText": "湯気の立つ[[ポタージュ]]が運ばれてきた。かなり熱そうだ。どうする？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "少し待ってから、スプーンで静かに口へ運ぶ",
-        "affection": 5,
+        "label": "少し冷めるのを待つ",
+        "affection": 2,
         "params": {
-          "elegance": 2
+          "elegance": 1
         },
         "face": "smile",
         "reaction": "やさしい味。ほっとするね。",
@@ -386,19 +536,45 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "スプーンに軽く息を吹きかけ、冷ましてから飲む",
-        "affection": -3,
+        "label": "息を吹きかけて冷ます",
+        "affection": -2,
         "params": {
           "elegance": -1
         },
         "face": "normal",
         "reaction": "熱いよね。ゆっくりでいいよ。",
         "innerVoice": "（ふーふーは、ちょっと家っぽいかな）"
+      }
+    ],
+    "explain": "熱いスープは、少し待ってから音を立てずに飲む",
+    "reason": "息を吹きかけたり、音を立ててすすったりするのは西洋料理では不作法とされる"
+  },
+  {
+    "index": 7,
+    "phase": "main",
+    "courseName": "スープ",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "soup",
+    "id": "mio_07b_soup_last",
+    "promptText": "残りが少なくなってきた。どうすくう？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "皿を少し傾けてすくう",
+        "affection": 3,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "おいしかったね。",
+        "innerVoice": "（最後まできれい）"
       },
       {
-        "id": "c",
+        "id": "b",
         "grade": "bad",
-        "label": "量が少なくなったら、皿を手で持ち上げてすくう",
+        "label": "皿を持ち上げてすくう",
         "affection": -8,
         "params": {
           "elegance": -2
@@ -408,8 +584,8 @@
         "innerVoice": "（スープ皿は持ち上げずに、少し傾けるだけなんだけど…）"
       }
     ],
-    "explain": "音を立てず、スプーンで静かに飲む。すくう向きは手前から奥（英国式）でも、奥から手前（仏式）でもよい",
-    "reason": "音を立てる、息を吹きかける、皿を持ち上げるのは西洋料理では不作法とされる。残りが少ないときは皿を少し傾けてすくう"
+    "explain": "残りが少ないときは、皿を持ち上げずに少し傾けてすくう。すくう向きは手前から奥（英国式）でも、奥から手前（仏式）でもよい",
+    "reason": "スープ皿を手で持ち上げるのは西洋料理では不作法とされる"
   },
   {
     "id": "mio_08_happening_napkin",
@@ -437,7 +613,7 @@
       {
         "id": "a",
         "grade": "best",
-        "label": "店員に目で合図して、新しいナプキンを持ってきてもらう",
+        "label": "店員に合図して、新しいものをもらう",
         "affection": 6,
         "params": {
           "composure": 2,
@@ -450,7 +626,7 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "さっと自分で拾い、軽くはたいてから膝に戻す",
+        "label": "自分でさっと拾い、膝に戻す",
         "affection": -4,
         "params": {
           "composure": -1,
@@ -557,14 +733,14 @@
     "phase": "main",
     "courseName": "ソルベ",
     "type": "choice",
-    "promptText": "小さなグラスに入った[[ソルベ]]が運ばれてきた。甘くて冷たい。",
+    "promptText": "小さなグラスに入った[[ソルベ]]が運ばれてきた。どうする？",
     "backgroundId": "table",
     "encyclopediaId": "sorbet",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "数口でいただいて、次の料理を待つ",
+        "label": "数口で食べて、次の料理を待つ",
         "affection": 4,
         "params": {
           "elegance": 1,
@@ -577,7 +753,7 @@
       {
         "id": "b",
         "grade": "bad",
-        "label": "食事が一段落したので、ナプキンをテーブルの上に置く",
+        "label": "食事の区切りに、ナプキンをテーブルに置く",
         "affection": -7,
         "params": {
           "elegance": -2
@@ -589,7 +765,7 @@
       {
         "id": "c",
         "grade": "ok",
-        "label": "コースの締めのデザートだと思い、時間をかけて味わう",
+        "label": "デザートとしてゆっくり味わう",
         "affection": -3,
         "params": {
           "elegance": -1
@@ -603,54 +779,104 @@
     "reason": "ナプキンをテーブルに置くのは、食事を終えて席を立つ合図になる。店員や相手を戸惑わせてしまう"
   },
   {
-    "id": "mio_11_meat",
     "index": 11,
     "phase": "main",
     "courseName": "肉料理",
     "type": "choice",
-    "promptText": "メインの肉料理（[[ヴィアンド]]）、仔羊のロティ。澪さんの目が輝いている。",
     "backgroundId": "table",
     "encyclopediaId": "meat",
+    "id": "mio_11a_meat_cut",
+    "promptText": "メインの肉料理（[[ヴィアンド]]）、仔羊のロティ。どこから切る？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "左端から、一口分ずつ切って食べる",
-        "affection": 5,
+        "label": "左端から一口分ずつ",
+        "affection": 3,
         "params": {
-          "elegance": 2
+          "elegance": 1
         },
         "face": "smile",
         "reaction": "焼き加減、完璧だね。",
-        "innerVoice": "（ハの字の置き方まできれい。見とれちゃう）"
+        "innerVoice": "（切り方がきれい。見とれちゃう）"
       },
       {
         "id": "b",
-        "grade": "bad",
-        "label": "冷めないうちに、先に全部を一口大に切っておく",
-        "affection": -6,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "…お肉、冷めちゃわない？",
-        "innerVoice": "（肉汁が出ちゃってる…もったいない）"
-      },
-      {
-        "id": "c",
         "grade": "ok",
-        "label": "右端から、一口分ずつ切って食べる",
-        "affection": -3,
+        "label": "右端から一口分ずつ",
+        "affection": -2,
         "params": {
           "elegance": -1
         },
         "face": "normal",
         "reaction": "おいしいね。…あれ、右から切るんだ。",
         "innerVoice": "（左からのほうが、ナイフとフォークが自然に使えるのに）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "先に全部を一口大に",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…お肉、冷めちゃわない？",
+        "innerVoice": "（肉汁が出ちゃってる…もったいない）"
       }
     ],
-    "explain": "肉は左端から一口分ずつ切る。手を休めるときはナイフとフォークをハの字に、食べ終えたらそろえて斜めに置く",
+    "explain": "肉は左端から一口分ずつ切る",
     "reason": "フォークで左側を押さえ、右手のナイフで切るので左端からが自然。先に全部切ると肉汁が流れ出て冷めやすい"
+  },
+  {
+    "index": 11,
+    "phase": "main",
+    "courseName": "肉料理",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "meat",
+    "id": "mio_11b_meat_rest",
+    "promptText": "ワインを一口飲みたい。ナイフとフォークはどうする？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "皿の上にハの字に置く",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "このワイン、お肉に合うね。",
+        "innerVoice": "（ハの字の置き方まできれい）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "そろえて皿の右に斜めに置く",
+        "affection": -9,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あっ、お皿下げられちゃう…！",
+        "innerVoice": "（それ、食べ終わりの合図なんだけど…）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "手に持ったまま飲む",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんはナイフとフォークを置いてから飲んでいる）",
+        "innerVoice": "（持ったまま飲むのは、ちょっと落ち着かないかな）"
+      }
+    ],
+    "explain": "食事の途中で手を休めるときは、ナイフとフォークを皿の上にハの字に置く。食べ終えたらそろえて斜めに置く",
+    "reason": "そろえて置くのは「食べ終わりました」の合図で、皿を下げられてしまう"
   },
   {
     "id": "mio_12_talk2",
@@ -658,14 +884,14 @@
     "phase": "main",
     "courseName": "会話②",
     "type": "conversation",
-    "promptText": "「このワイン、お肉にすごく合うね」と澪さんがうれしそうに話し始めた。",
+    "promptText": "「このワイン、お肉にすごく合うね」と澪さんがうれしそうに話し始めた。どう返す？",
     "backgroundId": "table",
     "encyclopediaId": "talk",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "「どんなところが合うんですか？」と聞いてみる",
+        "label": "「どこが合うんですか？」と聞く",
         "affection": 4,
         "params": {
           "consideration": 2
@@ -677,7 +903,7 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "「わかります、この品種は確か…」と知っている話を返す",
+        "label": "「この品種は…」と知識で返す",
         "affection": -3,
         "params": {
           "consideration": -2
@@ -767,7 +993,7 @@
       {
         "id": "a",
         "grade": "best",
-        "label": "香りを確かめ、問題なければ「お願いします」と伝える",
+        "label": "香りを確かめて「お願いします」",
         "affection": 6,
         "params": {
           "composure": 2,
@@ -780,7 +1006,7 @@
       {
         "id": "b",
         "grade": "ok",
-        "label": "「澪さん、見てもらえますか？」と相手に任せる",
+        "label": "澪さんに確認を任せる",
         "affection": 1,
         "params": {
           "composure": -1
@@ -792,7 +1018,7 @@
       {
         "id": "c",
         "grade": "bad",
-        "label": "一口飲んで、好みより甘ければ別のものに替えてもらう",
+        "label": "好みと違えば替えてもらう",
         "affection": -7,
         "params": {
           "composure": -2,
@@ -807,32 +1033,31 @@
     "reason": "味の好みで替えてもらうものではない。わからなければソムリエに任せてもよい"
   },
   {
-    "id": "mio_15_leave",
     "index": 15,
     "phase": "after",
     "courseName": "会計・退店",
     "type": "choice",
-    "promptText": "コーヒーを飲み終え、そろそろお店を出る時間だ。",
     "backgroundId": "table",
     "encyclopediaId": "leaving",
+    "id": "mio_15a_check",
+    "promptText": "コーヒーを飲み終え、そろそろお店を出る時間だ。お会計はどうする？",
     "choices": [
       {
         "id": "a",
         "grade": "best",
-        "label": "席で会計を済ませ、ナプキンは軽くたたんでテーブルに置く",
-        "affection": 5,
+        "label": "席で店員さんに伝える",
+        "affection": 2,
         "params": {
-          "elegance": 1,
           "composure": 2
         },
         "face": "smile",
-        "reaction": "ごちそうさまでした。いいお店だったね。",
-        "innerVoice": "（最後までスマート。また来たいな）"
+        "reaction": "ごちそうさまでした。",
+        "innerVoice": "（最後までスマート）"
       },
       {
         "id": "b",
         "grade": "ok",
-        "label": "先に席を立ち、レジを探して会計を済ませる",
+        "label": "席を立ってレジを探す",
         "affection": -3,
         "params": {
           "composure": -2
@@ -840,21 +1065,59 @@
         "face": "normal",
         "reaction": "あ、お会計は席でできるみたいだよ。",
         "innerVoice": "（ちょっと落ち着かない感じだったな）"
+      }
+    ],
+    "explain": "会計は席に座ったまま、店員に伝えて済ませる",
+    "reason": "高級店では席で会計をするのが一般的。レジを探して歩き回ると落ち着かない印象になる"
+  },
+  {
+    "index": 15,
+    "phase": "after",
+    "courseName": "会計・退店",
+    "type": "choice",
+    "backgroundId": "table",
+    "encyclopediaId": "leaving",
+    "id": "mio_15b_napkin",
+    "promptText": "席を立つとき、ナプキンはどうする？",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "軽くたたんでテーブルの上に",
+        "affection": 3,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "いいお店だったね。",
+        "innerVoice": "（また来たいな）"
       },
       {
-        "id": "c",
+        "id": "b",
         "grade": "bad",
-        "label": "席で会計を済ませ、ナプキンは元の折り目どおりにたたむ",
-        "affection": -6,
+        "label": "元の折り目どおりにたたむ",
+        "affection": -8,
         "params": {
           "elegance": -1
         },
         "face": "troubled",
         "reaction": "…きっちりたたむんだね。",
-        "innerVoice": "（それ、お店に『不満でした』って意味になっちゃう…）"
+        "innerVoice": "（それ、お店に「不満でした」って意味になっちゃう…）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "椅子の上に置いておく",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（店員さんが少し戸惑っている）",
+        "innerVoice": "（椅子の上は「まだ戻ります」の合図なのに）"
       }
     ],
-    "explain": "会計は席で済ませ、ナプキンは軽くたたんでテーブルの上に置く",
-    "reason": "きっちりたたみ直すと、「料理やサービスに満足しなかった」という意味に受け取られることがある"
+    "explain": "食事を終えて席を立つときは、ナプキンを軽くたたんでテーブルの上に置く",
+    "reason": "きっちりたたむと「満足しなかった」という意味に、椅子の上に置くと「中座中」の意味に受け取られることがある"
   }
 ]

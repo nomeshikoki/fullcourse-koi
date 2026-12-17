@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { AnswerRecord, CharacterId, ParamKey, Rank, SaveData } from '../types';
-import { CHARACTERS, PARAM_TYPE, findScene } from '../data';
+import { CHARACTERS, ENDING_RULE, PARAM_TYPE, findScene } from '../data';
 import { GRADE_MARK } from '../lib/engine';
 import { canShareFiles, makeShareImage, shareImage, xIntentUrl } from '../lib/share';
 import CharacterArt from '../components/CharacterArt';
@@ -80,7 +80,7 @@ export function ReviewScreen({ result, save, onToggleWeak, onRetry, onTitle }: {
           <div><span className="label">ランク</span><b className="big">{result.rank}</b></div>
           <div><span className="label">最終好感度</span><b className="big">{result.finalAffection}</b></div>
         </div>
-        {result.endedEarly && <p className="note">場面{result.answers.length}の後の中間判定で、好感度が39以下になりました。</p>}
+        {result.endedEarly && <p className="note">場面{ENDING_RULE.checkpoint.afterSceneIndex}の後の中間判定で、好感度が{ENDING_RULE.checkpoint.cThreshold}以下になりました。</p>}
         <Radar ratios={result.ratios} />
         <p className="type-name">あなたは <b>{typeName}</b></p>
       </div>
@@ -95,6 +95,7 @@ export function ReviewScreen({ result, save, onToggleWeak, onRetry, onTitle }: {
               <span className={`grade grade-${a.option.grade}`}>{GRADE_MARK[a.option.grade]}</span>
               <span className="miss-scene">場面{s.index}・{s.courseName}</span>
             </div>
+            <p className="narration small"><RichText text={s.promptText} /></p>
             <p className="miss-yours">あなたの選択：<RichText text={a.option.label} /></p>
             <p className="miss-correct"><b>正しいマナー</b>{s.explain}</p>
             <p className="miss-reason"><b>理由</b>{s.reason}</p>

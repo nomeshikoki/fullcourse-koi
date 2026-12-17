@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Rank, SaveData } from '../types';
-import { CHARACTERS, ENCYCLOPEDIA, GLOSSARY, findScene } from '../data';
+import { CHARACTERS, ENCYCLOPEDIA, GLOSSARY, allScenes, findScene } from '../data';
 import CharacterArt from '../components/CharacterArt';
 import { ConfirmDialog, RichText } from '../components/ui';
 import { Still } from './EndingReview';
@@ -20,7 +20,7 @@ export function EncyclopediaScreen({ save, onBack }: { save: SaveData; onBack: (
       <div className="enc-list">
         {ENCYCLOPEDIA.map((e, n) => {
           const unlocked = save.encyclopediaUnlocked.includes(e.id);
-          const s = findScene(e.sceneId)!;
+          const items = allScenes().filter(x => x.encyclopediaId === e.id);
           return (
             <div key={e.id} className={`card enc ${unlocked ? '' : 'locked'}`}>
               <button className="enc-head" disabled={!unlocked} onClick={() => setOpen(open === e.id ? null : e.id)}>
@@ -30,8 +30,12 @@ export function EncyclopediaScreen({ save, onBack }: { save: SaveData; onBack: (
               </button>
               {unlocked && open === e.id && (
                 <div className="enc-body">
-                  <p className="miss-correct"><b>正しいマナー</b>{s.explain}</p>
-                  <p className="miss-reason"><b>理由</b>{s.reason}</p>
+                  {items.map(s => (
+                    <div key={s.id} className="enc-item">
+                      <p className="miss-correct"><b>正しいマナー</b>{s.explain}</p>
+                      <p className="miss-reason"><b>理由</b>{s.reason}</p>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

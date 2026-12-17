@@ -47,9 +47,10 @@ export function dominantParam(ratios: Record<ParamKey, number>): ParamKey {
   return best;
 }
 
-/** 中間判定：Cなら true */
-export function failsCheckpoint(answers: AnswerRecord[], sceneIndex: number): boolean {
-  return sceneIndex === ENDING_RULE.checkpoint.afterSceneIndex && rawAffection(answers) <= ENDING_RULE.checkpoint.cThreshold;
+/** 中間判定：場面12の最後の問題を終えた時点で、Cなら true */
+export function failsCheckpoint(answers: AnswerRecord[], sceneIndex: number, nextSceneIndex: number | undefined): boolean {
+  return sceneIndex === ENDING_RULE.checkpoint.afterSceneIndex && nextSceneIndex !== sceneIndex
+    && rawAffection(answers) <= ENDING_RULE.checkpoint.cThreshold;
 }
 
 export function finalRank(answers: AnswerRecord[]): Exclude<Rank, 'C'> {

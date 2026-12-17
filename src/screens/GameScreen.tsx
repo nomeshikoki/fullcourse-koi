@@ -25,6 +25,9 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   const [quitAsk, setQuitAsk] = useState(false);
   const scene: SceneData = scenes[idx];
   const choices = useMemo(() => shuffle(scene.choices), [scene]);
+  const sameCourse = scenes.filter(s => s.index === scene.index);
+  const stepNo = sameCourse.indexOf(scene) + 1;
+  const courseCount = scenes[scenes.length - 1].index;
   const showInner = save.innerVoiceUnlocked.includes(character.id);
   const timerOn = scene.type === 'happening' && !!scene.timeLimitSec && save.settings.timerEnabled;
 
@@ -40,7 +43,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   };
 
   const next = () => {
-    if (failsCheckpoint(answers, scene.index)) return onFinish(answers, true);
+    if (failsCheckpoint(answers, scene.index, scenes[idx + 1]?.index)) return onFinish(answers, true);
     if (idx === scenes.length - 1) return onFinish(answers, false);
     setFeedback(null);
     setIdx(i => i + 1);
@@ -61,7 +64,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
       <header className="game-top">
         <button className="icon-btn" onClick={() => setQuitAsk(true)} aria-label="タイトルに戻る">✕</button>
         <div className="progress">
-          <span className="progress-num">{scene.index}/{scenes.length}</span>
+          <span className="progress-num">{scene.index}/{courseCount}{sameCourse.length > 1 && <small>　（{stepNo}/{sameCourse.length}問目）</small>}</span>
           <span className="progress-phase">{PHASE_LABEL[scene.phase]}・{scene.courseName}</span>
         </div>
         <Hearts value={hearts(rawAffection(answers))} />
