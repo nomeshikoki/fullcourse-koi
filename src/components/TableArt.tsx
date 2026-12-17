@@ -1,18 +1,35 @@
 import type { TableItemId } from '../types';
 
+/** 振り返り・図鑑で使う、用途つきの名前 */
 export const TABLE_ITEM_NAME: Record<TableItemId, string> = {
-  fork_appetizer: '前菜用のフォーク（一番外側）',
+  fork_appetizer: '前菜用のフォーク',
   fork_fish: '魚用のフォーク',
-  fork_meat: '肉用のフォーク（一番内側）',
-  knife_appetizer: '前菜用のナイフ（一番外側）',
+  fork_meat: '肉用のフォーク',
+  knife_appetizer: '前菜用のナイフ',
   spoon_soup: 'スープ用のスプーン',
   knife_fish: '魚用のナイフ（フィッシュスプーン）',
-  knife_meat: '肉用のナイフ（一番内側）',
+  knife_meat: '肉用のナイフ',
   dessert: 'デザート用のスプーンとフォーク',
   bread: 'パン皿',
   butter_knife: 'バターナイフ',
   glasses: 'グラス',
 };
+
+const LEFT: TableItemId[] = ['fork_appetizer', 'fork_fish', 'fork_meat'];
+const RIGHT: TableItemId[] = ['knife_appetizer', 'spoon_soup', 'knife_fish', 'knife_meat'];
+const KIND: Partial<Record<TableItemId, string>> = { spoon_soup: 'スプーン', knife_fish: '平たいナイフ', knife_meat: 'ギザギザのナイフ', knife_appetizer: 'ナイフ' };
+
+/** プレイ中に見せる、位置だけの名前（用途は答えになるので出さない） */
+export function positionName(id: TableItemId, items: TableItemId[]): string {
+  const l = LEFT.filter(x => items.includes(x));
+  const r = RIGHT.filter(x => items.includes(x));
+  if (l.includes(id)) return `左側・外から${l.indexOf(id) + 1}本目のフォーク`;
+  if (r.includes(id)) return `右側・外から${r.indexOf(id) + 1}本目の${KIND[id]}`;
+  if (id === 'dessert') return 'お皿の奥に横向きに置かれたスプーンとフォーク';
+  if (id === 'bread') return '左上の小皿';
+  if (id === 'butter_knife') return '左上の小皿にのった小さなナイフ';
+  return 'グラス';
+}
 
 interface Props {
   items: TableItemId[];
@@ -122,7 +139,7 @@ export default function TableArt({ items, selected = [], tappable = [], onTap }:
         const h = HIT[id];
         return (
           <rect key={id} x={h.x} y={h.y} width={h.w} height={h.h} rx="6" className="ti-hit"
-            role="button" aria-label={TABLE_ITEM_NAME[id]} tabIndex={0}
+            role="button" aria-label={positionName(id, items)} data-item={id} tabIndex={0}
             onClick={() => onTap(id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') onTap(id); }} />
         );
       })}

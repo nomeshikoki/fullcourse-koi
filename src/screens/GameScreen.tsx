@@ -4,7 +4,7 @@ import { PHASE_LABEL, SCENARIOS } from '../data';
 import { failsCheckpoint, hearts, rawAffection, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
 import CharacterArt from '../components/CharacterArt';
-import TableArt, { TABLE_ITEM_NAME } from '../components/TableArt';
+import TableArt, { positionName } from '../components/TableArt';
 import { ConfirmDialog, Hearts, RichText, TimerBar } from '../components/ui';
 
 interface Props {
@@ -21,6 +21,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [feedback, setFeedback] = useState<AnswerRecord | null>(null);
   const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
+  const [tapSelItem, setTapSelItem] = useState<TableItemId | null>(null);
   const [quitAsk, setQuitAsk] = useState(false);
   const scene: SceneData = scenes[idx];
   const choices = useMemo(() => shuffle(scene.choices), [scene]);
@@ -33,6 +34,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
     setAnswers(a => [...a, rec]);
     setFeedback(rec);
     setTapSel(null);
+    setTapSelItem(null);
     onUnlock(scene.encyclopediaId);
     if (save.settings.soundEnabled) (option.grade === 'best' ? sfx.good : option.grade === 'ok' ? sfx.ok : sfx.bad)();
   };
@@ -50,7 +52,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   const onTapItem = (id: TableItemId) => {
     if (save.settings.soundEnabled) sfx.tap();
     const c = scene.choices.find(ch => ch.targetItems?.includes(id));
-    if (c) setTapSel(c);
+    if (c) { setTapSel(c); setTapSelItem(id); }
   };
   const tappable = scene.choices.flatMap(c => c.targetItems ?? []);
 
@@ -69,7 +71,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
       <div className={`stage bg-${scene.backgroundId}`}>
         {isTable ? (
           <div className="stage-table">
-            <TableArt items={scene.tableItems ?? []} tappable={tappable} selected={tapSel?.targetItems} onTap={onTapItem} />
+            <TableArt items={scene.tableItems ?? []} tappable={tappable} selected={tapSelItem ? [tapSelItem] : []} onTap={onTapItem} />
           </div>
         ) : (
           <CharacterArt face={face} className={`char face-${face}`} />
@@ -88,7 +90,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
             <p className="narration"><RichText text={scene.promptText} /></p>
             {scene.type === 'table_tap' ? (
               <div className="tap-confirm">
-                <p className="tap-hint">{tapSel ? <>選択中：<b>{tapSel.targetItems!.map(i => TABLE_ITEM_NAME[i]).join('・')}</b></> : 'テーブルの絵から、使うカトラリーをタップしてください。'}</p>
+                <p className="tap-hint">{tapSel ? <>選択中：<b>{positionName(tapSelItem!, scene.tableItems ?? [])}</b></> : 'テーブルの絵から、使うカトラリーをタップしてください。'}</p>
                 <button className="btn btn-primary" disabled={!tapSel} onClick={() => tapSel && answer(tapSel)}>これに決める</button>
               </div>
             ) : (

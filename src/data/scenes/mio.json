@@ -1,179 +1,858 @@
 [
   {
-    "id": "mio_01_seat", "index": 1, "phase": "intro", "courseName": "入店・着席", "type": "choice",
-    "promptText": "店に入ると、[[ギャルソン]]が窓際のテーブルへ案内してくれた。奥にはソファ席、手前には椅子の席がある。",
-    "backgroundId": "entrance", "encyclopediaId": "seat",
+    "id": "mio_01_seat",
+    "index": 1,
+    "phase": "intro",
+    "courseName": "入店・着席",
+    "type": "choice",
+    "promptText": "店に入ると、[[ギャルソン]]が窓際のテーブルへ案内してくれた。奥の壁側にはソファ席、通路側には椅子の席がある。",
+    "backgroundId": "entrance",
+    "encyclopediaId": "seat",
     "choices": [
-      { "id": "a", "grade": "best", "label": "奥のソファ席（[[上座]]）を澪さんに勧め、自分は椅子の左側から座る", "affection": 4, "params": { "consideration": 2, "elegance": 1 }, "face": "smile", "reaction": "ありがとう。じゃあ、お言葉に甘えて。", "innerVoice": "（自然に奥を譲ってくれた。こういうの、ちゃんとわかってる人なんだ）" },
-      { "id": "b", "grade": "ok", "label": "席は譲ったが、椅子の右側から座る", "affection": -2, "params": { "consideration": 1, "elegance": -1 }, "face": "normal", "reaction": "ありがとう。…あ、椅子、ちょっと窮屈そうだったね。", "innerVoice": "（譲ってくれたのはうれしい。座り方は少しぎこちないかな）" },
-      { "id": "c", "grade": "bad", "label": "自分が先に奥のソファ席に座る", "affection": -8, "params": { "consideration": -2 }, "face": "troubled", "reaction": "…あ、うん。私はこっちに座るね。", "innerVoice": "（そっちが座るんだ…。ちょっとびっくりした）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "澪さんにソファ席を勧め、自分は椅子の左側から座る",
+        "affection": 4,
+        "params": {
+          "consideration": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "ありがとう。じゃあ、お言葉に甘えて。",
+        "innerVoice": "（自然に奥を譲ってくれた。こういうの、ちゃんとわかってる人なんだ）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "澪さんにソファ席を勧め、自分は椅子の右側から座る",
+        "affection": -2,
+        "params": {
+          "consideration": 1,
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "ありがとう。…あ、椅子、ちょっと窮屈そうだったね。",
+        "innerVoice": "（譲ってくれたのはうれしい。座り方は少しぎこちないかな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "澪さんに椅子の席を勧め、自分は奥のソファ席に座る",
+        "affection": -8,
+        "params": {
+          "consideration": -2
+        },
+        "face": "troubled",
+        "reaction": "…あ、うん。じゃあ私はこっちね。",
+        "innerVoice": "（ソファ側を勧めてくれると思ってたな…）"
+      }
     ],
     "explain": "上座（奥の席・ソファ席）を相手に譲り、椅子の左側から座る",
     "reason": "上座は入口から遠く落ち着ける席で、相手をもてなす気持ちが伝わる。西洋料理では椅子の左側から出入りするのが基本とされている"
   },
   {
-    "id": "mio_02_napkin", "index": 2, "phase": "intro", "courseName": "ナプキン", "type": "choice",
-    "promptText": "お皿の上に、きれいに折られたナプキンが置かれている。オーダーも済み、まもなく乾杯のシャンパーニュが来るようだ。",
-    "backgroundId": "table", "encyclopediaId": "napkin",
+    "id": "mio_02_napkin",
+    "index": 2,
+    "phase": "intro",
+    "courseName": "ナプキン",
+    "type": "choice",
+    "promptText": "オーダーも済み、まもなく乾杯のシャンパーニュが来る。お皿の上のナプキンを膝に広げよう。",
+    "backgroundId": "table",
+    "encyclopediaId": "napkin",
     "choices": [
-      { "id": "a", "grade": "best", "label": "二つ折りにして、輪（折り目）を手前にして膝に置く", "affection": 5, "params": { "elegance": 2 }, "face": "smile", "reaction": "ふふ、手慣れてるね。", "innerVoice": "（タイミングも置き方も完璧。安心して食事できそう）" },
-      { "id": "b", "grade": "ok", "label": "（さっき着席してすぐに広げてしまっていた）そのまま膝に置いておく", "affection": -3, "params": { "elegance": -1 }, "face": "normal", "reaction": "もう準備ばっちりだね。", "innerVoice": "（座ってすぐ広げてたな…。少し急いでる感じに見えたかも）" },
-      { "id": "c", "grade": "bad", "label": "服を汚さないよう、首元（胸元）に挟む", "affection": -8, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…あ、うん。大丈夫だよ。", "innerVoice": "（子どもの食事みたい…言えないけど）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "二つ折りにして、輪（折り目）を手前にして膝に置く",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "ふふ、手慣れてるね。",
+        "innerVoice": "（タイミングも置き方も完璧。安心して食事できそう）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "二つ折りにして、輪（折り目）を奥にして膝に置く",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "準備ばっちりだね。",
+        "innerVoice": "（輪が奥だと、口を拭いた跡が見えちゃうんだけどな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "服を汚さないよう、端をシャツの襟元に挟んでおく",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…あ、うん。大丈夫だよ。",
+        "innerVoice": "（子どもの食事みたい…言えないけど）"
+      }
     ],
     "explain": "オーダーが済んだら、二つ折りにして輪（折り目）を手前にして膝に置く",
-    "reason": "着席してすぐに広げると食事を急かしているように見える。輪を手前にすると、口を拭くときに内側を使えて汚れが外から見えない"
+    "reason": "輪を手前にすると、口を拭くときに内側を使えて、汚れが外から見えない。襟元に挟むのは子どもの食事のように見えるため避ける"
   },
   {
-    "id": "mio_03_toast", "index": 3, "phase": "appetizer", "courseName": "乾杯", "type": "choice",
+    "id": "mio_03_toast",
+    "index": 3,
+    "phase": "appetizer",
+    "courseName": "乾杯",
+    "type": "choice",
     "promptText": "細く繊細なグラスに、シャンパーニュが注がれた。澪さんがグラスを手に取る。",
-    "backgroundId": "table", "encyclopediaId": "toast",
+    "backgroundId": "table",
+    "encyclopediaId": "toast",
     "choices": [
-      { "id": "a", "grade": "best", "label": "グラスを目の高さに軽く掲げ、目を合わせて微笑む", "affection": 4, "params": { "elegance": 2, "composure": 1 }, "face": "smile", "reaction": "乾杯。今日は来てくれてありがとう。", "innerVoice": "（グラスを当てないの、わかってる人だ。素敵）" },
-      { "id": "b", "grade": "bad", "label": "「乾杯！」とグラスを当てて音を鳴らす", "affection": -7, "params": { "elegance": -2 }, "face": "troubled", "reaction": "わっ…！ か、乾杯。", "innerVoice": "（このグラス、すごく薄いのに…割れるかと思った）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "グラスを目の高さに軽く掲げて、乾杯する",
+        "affection": 4,
+        "params": {
+          "elegance": 2,
+          "composure": 1
+        },
+        "face": "smile",
+        "reaction": "乾杯。今日は来てくれてありがとう。",
+        "innerVoice": "（グラスを当てないの、わかってる人だ。素敵）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "グラスの縁どうしを軽く合わせて、乾杯する",
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あっ…！ か、乾杯。",
+        "innerVoice": "（このグラス、すごく薄いのに…ひやっとした）"
+      }
     ],
     "explain": "高級店ではグラスを合わせず、目の高さに軽く掲げる",
     "reason": "薄く繊細なグラスが多く、当てると割れるおそれがある。音が周りの席の迷惑になることもある"
   },
   {
-    "id": "mio_04_talk1", "index": 4, "phase": "appetizer", "courseName": "会話①", "type": "conversation",
+    "id": "mio_04_talk1",
+    "index": 4,
+    "phase": "appetizer",
+    "courseName": "会話①",
+    "type": "conversation",
     "promptText": "「このお店、前から来てみたかったんだ」と澪さんが店内を見回している。何と返そう？",
-    "backgroundId": "table", "encyclopediaId": "talk",
+    "backgroundId": "table",
+    "encyclopediaId": "talk",
     "choices": [
-      { "id": "a", "grade": "best", "label": "「このお店の雰囲気、すごく落ち着きますね」", "affection": 4, "params": { "composure": 1 }, "face": "smile", "reaction": "でしょう？ 照明がやわらかくて、好きなんだ。", "innerVoice": "（同じところを気に入ってくれた。うれしい）" },
-      { "id": "b", "grade": "ok", "label": "「緊張して味がわかるか不安です（笑）」", "affection": 1, "params": { "composure": -1 }, "face": "normal", "reaction": "ふふ、大丈夫。私も最初はそうだったよ。", "innerVoice": "（正直なのはかわいい。でも、ちょっと心配になっちゃうな）" },
-      { "id": "c", "grade": "bad", "label": "「値段高そうでドキドキしますね」", "affection": -7, "params": { "composure": -2 }, "face": "troubled", "reaction": "あ…そう、だね。", "innerVoice": "（お金の話は、今はしたくなかったな…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "「照明がやわらかくて、落ち着く雰囲気ですね」",
+        "affection": 4,
+        "params": {
+          "composure": 1
+        },
+        "face": "smile",
+        "reaction": "でしょう？ 照明がやわらかくて、好きなんだ。",
+        "innerVoice": "（同じところを気に入ってくれた。うれしい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "「緊張して、味がわかるか少し心配です」",
+        "affection": 1,
+        "params": {
+          "composure": -1
+        },
+        "face": "normal",
+        "reaction": "ふふ、大丈夫。私も最初はそうだったよ。",
+        "innerVoice": "（正直なのはかわいい。でも、ちょっと心配になっちゃうな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "「こういうお店って、やっぱりお値段もすごいんでしょうね」",
+        "affection": -7,
+        "params": {
+          "composure": -2
+        },
+        "face": "troubled",
+        "reaction": "あ…そう、だね。",
+        "innerVoice": "（お金の話は、今はしたくなかったな…）"
+      }
     ],
     "explain": "店の雰囲気や料理など、その場を楽しむ話題を選ぶ",
     "reason": "値段の話は相手に気を遣わせてしまう。緊張を素直に伝えるのは悪くないが、相手まで不安にさせることがある"
   },
   {
-    "id": "mio_05_amuse", "index": 5, "phase": "appetizer", "courseName": "アミューズ", "type": "table_tap",
+    "id": "mio_05_amuse",
+    "index": 5,
+    "phase": "appetizer",
+    "courseName": "アミューズ",
+    "type": "table_tap",
     "promptText": "最初の一皿、[[アミューズ・ブーシュ]]が運ばれてきた。どの[[カトラリー]]を使う？ テーブルの絵をタップしよう。",
-    "backgroundId": "table", "encyclopediaId": "cutlery_order",
-    "tableItems": ["fork_appetizer", "fork_fish", "fork_meat", "knife_appetizer", "spoon_soup", "knife_fish", "knife_meat", "dessert", "bread", "butter_knife", "glasses"],
+    "backgroundId": "table",
+    "encyclopediaId": "cutlery_order",
+    "tableItems": [
+      "fork_appetizer",
+      "fork_fish",
+      "fork_meat",
+      "knife_appetizer",
+      "spoon_soup",
+      "knife_fish",
+      "knife_meat",
+      "dessert",
+      "bread",
+      "butter_knife",
+      "glasses"
+    ],
     "choices": [
-      { "id": "a", "grade": "best", "label": "一番外側のナイフとフォーク", "targetItems": ["fork_appetizer", "knife_appetizer"], "affection": 5, "params": { "elegance": 2 }, "face": "smile", "reaction": "きれいな一皿。いただきます。", "innerVoice": "（迷わず外側から。さすが）" },
-      { "id": "b", "grade": "bad", "label": "一番内側のナイフとフォーク", "targetItems": ["fork_meat", "knife_meat"], "affection": -6, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…あれ、それって最後のお肉用じゃない？", "innerVoice": "（あとでお肉のとき、困らないかな…）" },
-      { "id": "c", "grade": "bad", "label": "スープ用のスプーン", "targetItems": ["spoon_soup"], "affection": -6, "params": { "elegance": -2 }, "face": "troubled", "reaction": "スープはまだ来てないよ？", "innerVoice": "（スプーンで食べる料理じゃないんだけどな…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "一番外側のナイフとフォーク",
+        "targetItems": [
+          "fork_appetizer",
+          "knife_appetizer"
+        ],
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "きれいな一皿。いただきます。",
+        "innerVoice": "（迷わず外側から。さすが）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "一番内側のナイフとフォーク",
+        "targetItems": [
+          "fork_meat",
+          "knife_meat"
+        ],
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…あれ、それって最後のお肉用じゃない？",
+        "innerVoice": "（あとでお肉のとき、困らないかな…）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "スープ用のスプーン",
+        "targetItems": [
+          "spoon_soup"
+        ],
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "スープはまだ来てないよ？",
+        "innerVoice": "（スプーンで食べる料理じゃないんだけどな…）"
+      },
+      {
+        "id": "d",
+        "grade": "bad",
+        "label": "魚用のナイフとフォーク",
+        "targetItems": [
+          "fork_fish",
+          "knife_fish"
+        ],
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "それ、たぶん魚料理用だよ？",
+        "innerVoice": "（順番がずれちゃうな…）"
+      },
+      {
+        "id": "e",
+        "grade": "bad",
+        "label": "皿の奥のデザート用カトラリー",
+        "targetItems": [
+          "dessert"
+        ],
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "それはデザート用だよ。",
+        "innerVoice": "（いきなりデザート用…？）"
+      },
+      {
+        "id": "f",
+        "grade": "bad",
+        "label": "パン皿とバターナイフ",
+        "targetItems": [
+          "bread",
+          "butter_knife"
+        ],
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "それはパン用のナイフだよ。",
+        "innerVoice": "（アミューズにバターナイフ…）"
+      }
     ],
     "explain": "カトラリーは外側から順に使う",
     "reason": "料理が出てくる順番に合わせて、外側から並べられているため"
   },
   {
-    "id": "mio_06_bread", "index": 6, "phase": "appetizer", "courseName": "パン", "type": "choice",
-    "promptText": "焼きたてのパンがパン皿に置かれた。香ばしい香りがする。前菜はまだ来ていない。",
-    "backgroundId": "table", "encyclopediaId": "bread",
+    "id": "mio_06_bread",
+    "index": 6,
+    "phase": "appetizer",
+    "courseName": "パン",
+    "type": "choice",
+    "promptText": "焼きたてのパンがパン皿に置かれた。バターも添えてある。前菜はまだ来ていない。",
+    "backgroundId": "table",
+    "encyclopediaId": "bread",
     "choices": [
-      { "id": "a", "grade": "best", "label": "料理が出るのを待ち、出てきたら一口大にちぎって食べる", "affection": 5, "params": { "elegance": 2 }, "face": "smile", "reaction": "このお店のパン、楽しみだね。", "innerVoice": "（パンを料理と一緒に楽しむ人だ。わかってる）" },
-      { "id": "b", "grade": "ok", "label": "おいしそうなので、すぐにちぎって食べ始める", "affection": -3, "params": { "elegance": -1 }, "face": "normal", "reaction": "パン、おいしいよね。", "innerVoice": "（お腹すいてたのかな。前菜まで待てばいいのに）" },
-      { "id": "c", "grade": "bad", "label": "手に取って、そのままかじる", "affection": -8, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…あ、くずが落ちてるよ。", "innerVoice": "（ここ、フレンチのお店なんだけどな…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "前菜が来るのを待って、一口大にちぎって食べる",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "このお店のパン、楽しみだね。",
+        "innerVoice": "（パンを料理と一緒に楽しむ人だ。わかってる）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "温かいうちに、一口大にちぎって食べ始める",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "パン、おいしいよね。",
+        "innerVoice": "（お腹すいてたのかな。前菜まで待てばいいのに）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "半分に割って断面にバターを塗り、そのまま食べる",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…パン、豪快にいくね。",
+        "innerVoice": "（ちぎった分ずつ塗るものなんだけどな…）"
+      }
     ],
-    "explain": "パンは料理が出てから、一口大にちぎって食べる",
-    "reason": "パンは料理の合間の口直しや、ソースをぬぐうためのもの。かじるとくずが散りやすい"
+    "explain": "パンは料理が出てから、一口大にちぎり、その分だけバターを塗って食べる",
+    "reason": "パンは料理の合間の口直しや、ソースをぬぐうためのもの。大きいまま塗ってかじると、くずが散りやすく見た目もよくない"
   },
   {
-    "id": "mio_07_soup", "index": 7, "phase": "main", "courseName": "スープ", "type": "choice",
+    "id": "mio_07_soup",
+    "index": 7,
+    "phase": "main",
+    "courseName": "スープ",
+    "type": "choice",
     "promptText": "湯気の立つ[[ポタージュ]]が運ばれてきた。かなり熱そうだ。",
-    "backgroundId": "table", "encyclopediaId": "soup",
+    "backgroundId": "table",
+    "encyclopediaId": "soup",
     "choices": [
-      { "id": "a", "grade": "best", "label": "少し待ってから、音を立てずにスプーンで静かに口へ運ぶ", "affection": 5, "params": { "elegance": 2 }, "face": "smile", "reaction": "やさしい味。ほっとするね。", "innerVoice": "（静かで、きれいな飲み方）" },
-      { "id": "b", "grade": "ok", "label": "熱いので、スプーンに息を吹きかけて冷ます", "affection": -3, "params": { "elegance": -1 }, "face": "normal", "reaction": "熱いよね。ゆっくりでいいよ。", "innerVoice": "（ふーふーは、ちょっと家っぽいかな）" },
-      { "id": "c", "grade": "bad", "label": "残りが少なくなったので、皿を持ち上げて飲む", "affection": -8, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…それ、お皿持つんだ。", "innerVoice": "（スープ皿は持ち上げないものなんだけど…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "少し待ってから、スプーンで静かに口へ運ぶ",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "やさしい味。ほっとするね。",
+        "innerVoice": "（静かで、きれいな飲み方）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "スプーンに軽く息を吹きかけ、冷ましてから飲む",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "熱いよね。ゆっくりでいいよ。",
+        "innerVoice": "（ふーふーは、ちょっと家っぽいかな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "量が少なくなったら、皿を手で持ち上げてすくう",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…あ、お皿持つんだ。",
+        "innerVoice": "（スープ皿は持ち上げずに、少し傾けるだけなんだけど…）"
+      }
     ],
     "explain": "音を立てず、スプーンで静かに飲む。すくう向きは手前から奥（英国式）でも、奥から手前（仏式）でもよい",
     "reason": "音を立てる、息を吹きかける、皿を持ち上げるのは西洋料理では不作法とされる。残りが少ないときは皿を少し傾けてすくう"
   },
   {
-    "id": "mio_08_happening_napkin", "index": 8, "phase": "main", "courseName": "ハプニング①", "type": "happening",
+    "id": "mio_08_happening_napkin",
+    "index": 8,
+    "phase": "main",
+    "courseName": "ハプニング①",
+    "type": "happening",
     "promptText": "スープを飲み終えて手を動かした拍子に、ナプキンが床に落ちてしまった！",
-    "backgroundId": "table", "encyclopediaId": "dropped", "timeLimitSec": 5,
-    "timeoutOption": { "id": "timeout", "grade": "bad", "label": "（時間切れ）固まってしまう", "affection": -5, "params": { "composure": -2 }, "face": "troubled", "reaction": "…大丈夫？ 店員さん、呼ぼうか？", "innerVoice": "（固まっちゃった。ちょっとかわいそうかも）" },
+    "backgroundId": "table",
+    "encyclopediaId": "dropped",
+    "timeLimitSec": 5,
+    "timeoutOption": {
+      "id": "timeout",
+      "grade": "bad",
+      "label": "（時間切れ）固まってしまう",
+      "affection": -5,
+      "params": {
+        "composure": -2
+      },
+      "face": "troubled",
+      "reaction": "…大丈夫？ 店員さん、呼ぼうか？",
+      "innerVoice": "（固まっちゃった。ちょっとかわいそうかも）"
+    },
     "choices": [
-      { "id": "a", "grade": "best", "label": "自分で拾わず、店員に目で合図して新しいものを頼む", "affection": 6, "params": { "composure": 2, "elegance": 1 }, "face": "smile", "reaction": "落ち着いてるね。", "innerVoice": "（慌てずに店員さんを呼べるの、大人だな）" },
-      { "id": "b", "grade": "ok", "label": "慌てて自分で拾い、そのまま膝に戻す", "affection": -4, "params": { "composure": -1, "elegance": -1 }, "face": "normal", "reaction": "あ、拾っちゃった？", "innerVoice": "（床に落ちたの、そのまま使うんだ…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "店員に目で合図して、新しいナプキンを持ってきてもらう",
+        "affection": 6,
+        "params": {
+          "composure": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "落ち着いてるね。",
+        "innerVoice": "（慌てずに店員さんを呼べるの、大人だな）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "さっと自分で拾い、軽くはたいてから膝に戻す",
+        "affection": -4,
+        "params": {
+          "composure": -1,
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "あ、拾っちゃった？",
+        "innerVoice": "（床に落ちたの、そのまま使うんだ…）"
+      }
     ],
     "explain": "落としたナプキンやカトラリーは自分で拾わず、店員に合図して新しいものをもらう",
     "reason": "かがむ姿は見た目がよくなく、床に落ちた物はそのまま使えない。拾うのは店員の役目とされている"
   },
   {
-    "id": "mio_09_fish", "index": 9, "phase": "main", "courseName": "魚料理", "type": "table_tap",
+    "id": "mio_09_fish",
+    "index": 9,
+    "phase": "main",
+    "courseName": "魚料理",
+    "type": "table_tap",
     "promptText": "魚料理（[[ポワソン]]）は、真鯛のポワレ。ソースがたっぷりかかっている。どのカトラリーを使う？",
-    "backgroundId": "table", "encyclopediaId": "fish",
-    "tableItems": ["fork_fish", "fork_meat", "knife_fish", "knife_meat", "dessert", "bread", "butter_knife", "glasses"],
+    "backgroundId": "table",
+    "encyclopediaId": "fish",
+    "tableItems": [
+      "fork_fish",
+      "fork_meat",
+      "knife_fish",
+      "knife_meat",
+      "dessert",
+      "bread",
+      "butter_knife",
+      "glasses"
+    ],
     "choices": [
-      { "id": "a", "grade": "best", "label": "魚用のナイフ（[[フィッシュスプーン]]）とフォーク", "targetItems": ["fork_fish", "knife_fish"], "affection": 4, "params": { "elegance": 2 }, "face": "smile", "reaction": "このソース、すごくおいしい。", "innerVoice": "（フィッシュスプーンでソースまで。完璧）" },
-      { "id": "b", "grade": "bad", "label": "肉用のギザギザしたナイフとフォーク", "targetItems": ["fork_meat", "knife_meat"], "affection": -7, "params": { "elegance": -2 }, "face": "troubled", "reaction": "あ、身が崩れちゃったね…。", "innerVoice": "（それ、お肉用なんだけどな）" },
-      { "id": "c", "grade": "bad", "label": "皿の奥のデザート用カトラリー", "targetItems": ["dessert"], "affection": -7, "params": { "elegance": -2 }, "face": "troubled", "reaction": "それ、デザート用だよ？", "innerVoice": "（デザートはまだずっと先…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "魚用のナイフ（[[フィッシュスプーン]]）とフォーク",
+        "targetItems": [
+          "fork_fish",
+          "knife_fish"
+        ],
+        "affection": 4,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "このソース、すごくおいしい。",
+        "innerVoice": "（フィッシュスプーンでソースまで。完璧）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "肉用のギザギザしたナイフとフォーク",
+        "targetItems": [
+          "fork_meat",
+          "knife_meat"
+        ],
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あ、身が崩れちゃったね…。",
+        "innerVoice": "（それ、お肉用なんだけどな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "皿の奥のデザート用カトラリー",
+        "targetItems": [
+          "dessert"
+        ],
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "それ、デザート用だよ？",
+        "innerVoice": "（デザートはまだずっと先…）"
+      },
+      {
+        "id": "d",
+        "grade": "bad",
+        "label": "パン皿とバターナイフ",
+        "targetItems": [
+          "bread",
+          "butter_knife"
+        ],
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "それ、バター用のナイフだよ？",
+        "innerVoice": "（魚をバターナイフで…？）"
+      }
     ],
     "explain": "魚料理には魚用のナイフか、フィッシュスプーン（ソーススプーン）を使う",
     "reason": "魚は身がやわらかく、肉用ナイフでは崩れやすい。フィッシュスプーンならソースもすくえる"
   },
   {
-    "id": "mio_10_sorbet", "index": 10, "phase": "main", "courseName": "ソルベ", "type": "choice",
+    "id": "mio_10_sorbet",
+    "index": 10,
+    "phase": "main",
+    "courseName": "ソルベ",
+    "type": "choice",
     "promptText": "小さなグラスに入った[[ソルベ]]が運ばれてきた。甘くて冷たい。",
-    "backgroundId": "table", "encyclopediaId": "sorbet",
+    "backgroundId": "table",
+    "encyclopediaId": "sorbet",
     "choices": [
-      { "id": "a", "grade": "best", "label": "少量で口の中をさっぱりさせ、次の料理を待つ", "affection": 4, "params": { "elegance": 1, "consideration": 1 }, "face": "smile", "reaction": "次はお肉だね。楽しみ。", "innerVoice": "（口直しだって、ちゃんとわかってる）" },
-      { "id": "b", "grade": "bad", "label": "デザートが来たと思い、食事が終わったのでナプキンをテーブルに置く", "affection": -7, "params": { "elegance": -2 }, "face": "troubled", "reaction": "あれ、もう帰るの？ まだお肉があるよ。", "innerVoice": "（ソルベを知らないんだ…ちょっと意外）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "数口でいただいて、次の料理を待つ",
+        "affection": 4,
+        "params": {
+          "elegance": 1,
+          "consideration": 1
+        },
+        "face": "smile",
+        "reaction": "次はお肉だね。楽しみ。",
+        "innerVoice": "（口直しだって、ちゃんとわかってる）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "食事が一段落したので、ナプキンをテーブルの上に置く",
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あれ、もう帰るの？ まだお肉があるよ。",
+        "innerVoice": "（ソルベを知らないんだ…ちょっと意外）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "コースの締めのデザートだと思い、時間をかけて味わう",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "ふふ、これはまだ途中だよ。次がお肉。",
+        "innerVoice": "（デザートと間違えてる。かわいいけど）"
+      }
     ],
     "explain": "ソルベは肉料理の前の口直しで、食事はまだ続く",
     "reason": "ナプキンをテーブルに置くのは、食事を終えて席を立つ合図になる。店員や相手を戸惑わせてしまう"
   },
   {
-    "id": "mio_11_meat", "index": 11, "phase": "main", "courseName": "肉料理", "type": "choice",
+    "id": "mio_11_meat",
+    "index": 11,
+    "phase": "main",
+    "courseName": "肉料理",
+    "type": "choice",
     "promptText": "メインの肉料理（[[ヴィアンド]]）、仔羊のロティ。澪さんの目が輝いている。",
-    "backgroundId": "table", "encyclopediaId": "meat",
+    "backgroundId": "table",
+    "encyclopediaId": "meat",
     "choices": [
-      { "id": "a", "grade": "best", "label": "左端から一口ずつ切って食べ、手を休めるときはナイフとフォークをハの字に置く", "affection": 5, "params": { "elegance": 2 }, "face": "smile", "reaction": "焼き加減、完璧だね。", "innerVoice": "（ハの字の置き方まできれい。見とれちゃう）" },
-      { "id": "b", "grade": "bad", "label": "食べやすいよう、最初に全部を一口大に切ってから食べる", "affection": -6, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…お肉、冷めちゃわない？", "innerVoice": "（肉汁が出ちゃってる…もったいない）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "左端から、一口分ずつ切って食べる",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "焼き加減、完璧だね。",
+        "innerVoice": "（ハの字の置き方まできれい。見とれちゃう）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "冷めないうちに、先に全部を一口大に切っておく",
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…お肉、冷めちゃわない？",
+        "innerVoice": "（肉汁が出ちゃってる…もったいない）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "右端から、一口分ずつ切って食べる",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "おいしいね。…あれ、右から切るんだ。",
+        "innerVoice": "（左からのほうが、ナイフとフォークが自然に使えるのに）"
+      }
     ],
-    "explain": "肉は左端から一口ずつ切る。食事中はハの字に、食べ終えたらそろえて斜めに置く",
-    "reason": "先に全部切ると肉汁が流れ出て冷めやすく、見た目もよくない"
+    "explain": "肉は左端から一口分ずつ切る。手を休めるときはナイフとフォークをハの字に、食べ終えたらそろえて斜めに置く",
+    "reason": "フォークで左側を押さえ、右手のナイフで切るので左端からが自然。先に全部切ると肉汁が流れ出て冷めやすい"
   },
   {
-    "id": "mio_12_talk2", "index": 12, "phase": "main", "courseName": "会話②", "type": "conversation",
+    "id": "mio_12_talk2",
+    "index": 12,
+    "phase": "main",
+    "courseName": "会話②",
+    "type": "conversation",
     "promptText": "「このワイン、お肉にすごく合うね」と澪さんがうれしそうに話し始めた。",
-    "backgroundId": "table", "encyclopediaId": "talk",
+    "backgroundId": "table",
+    "encyclopediaId": "talk",
     "choices": [
-      { "id": "a", "grade": "best", "label": "「どんなところが合うんですか？」と聞きながら、相手の話や感想に合わせる", "affection": 4, "params": { "consideration": 2 }, "face": "smile", "reaction": "それはね…（楽しそうに話してくれた）", "innerVoice": "（ちゃんと聞いてくれる。話していて楽しい）" },
-      { "id": "b", "grade": "ok", "label": "「実はワインには詳しくて…」と、自分の知識を長く話す", "affection": -3, "params": { "consideration": -2 }, "face": "normal", "reaction": "へえ…そうなんだ。", "innerVoice": "（私の話、途中だったんだけどな）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "「どんなところが合うんですか？」と聞いてみる",
+        "affection": 4,
+        "params": {
+          "consideration": 2
+        },
+        "face": "smile",
+        "reaction": "それはね…（楽しそうに話してくれた）",
+        "innerVoice": "（ちゃんと聞いてくれる。話していて楽しい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "「わかります、この品種は確か…」と知っている話を返す",
+        "affection": -3,
+        "params": {
+          "consideration": -2
+        },
+        "face": "normal",
+        "reaction": "へえ…そうなんだ。",
+        "innerVoice": "（私の話、途中だったんだけどな）"
+      }
     ],
     "explain": "会話は相手のペースに合わせ、聞き役にも回る",
     "reason": "一方的に話し続けると、相手が食事を楽しむ余裕がなくなる"
   },
   {
-    "id": "mio_13_dessert", "index": 13, "phase": "after", "courseName": "デザート", "type": "table_tap",
+    "id": "mio_13_dessert",
+    "index": 13,
+    "phase": "after",
+    "courseName": "デザート",
+    "type": "table_tap",
     "promptText": "[[デセール]]は、季節のフルーツのタルト。どのカトラリーを使う？",
-    "backgroundId": "table", "encyclopediaId": "dessert",
-    "tableItems": ["dessert", "bread", "butter_knife", "glasses"],
+    "backgroundId": "table",
+    "encyclopediaId": "dessert",
+    "tableItems": [
+      "dessert",
+      "bread",
+      "butter_knife",
+      "glasses"
+    ],
     "choices": [
-      { "id": "a", "grade": "best", "label": "皿の奥（上側）に置かれたデザート用のカトラリー", "targetItems": ["dessert"], "affection": 4, "params": { "elegance": 2 }, "face": "smile", "reaction": "かわいいタルト。食べるのがもったいないね。", "innerVoice": "（最後まで迷いがない。素敵）" },
-      { "id": "b", "grade": "bad", "label": "パン皿の横にあるバターナイフ", "targetItems": ["butter_knife", "bread"], "affection": -7, "params": { "elegance": -2 }, "face": "troubled", "reaction": "…それ、バター用だよ？", "innerVoice": "（デザート用、目の前にあるのに…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "皿の奥（上側）に置かれたデザート用のカトラリー",
+        "targetItems": [
+          "dessert"
+        ],
+        "affection": 4,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "かわいいタルト。食べるのがもったいないね。",
+        "innerVoice": "（最後まで迷いがない。素敵）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "パン皿の横にあるバターナイフ",
+        "targetItems": [
+          "butter_knife",
+          "bread"
+        ],
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…それ、バター用だよ？",
+        "innerVoice": "（デザート用、目の前にあるのに…）"
+      }
     ],
     "explain": "デザート用のカトラリーは、皿の奥に横向きで置かれている",
     "reason": "カトラリーは使う料理ごとに置き場所が決まっている。バターナイフはパン専用"
   },
   {
-    "id": "mio_14_happening_wine", "index": 14, "phase": "after", "courseName": "ハプニング②", "type": "happening",
+    "id": "mio_14_happening_wine",
+    "index": 14,
+    "phase": "after",
+    "courseName": "ハプニング②",
+    "type": "happening",
     "promptText": "デザートワインを頼むと、[[ソムリエ]]がこちらのグラスに少しだけ注いだ。[[テイスティング]]を任されたようだ！",
-    "backgroundId": "table", "encyclopediaId": "tasting", "timeLimitSec": 5,
-    "timeoutOption": { "id": "timeout", "grade": "bad", "label": "（時間切れ）固まってしまう", "affection": -5, "params": { "composure": -2 }, "face": "troubled", "reaction": "…私が見ようか？", "innerVoice": "（ソムリエさんも困ってる…）" },
+    "backgroundId": "table",
+    "encyclopediaId": "tasting",
+    "timeLimitSec": 5,
+    "timeoutOption": {
+      "id": "timeout",
+      "grade": "bad",
+      "label": "（時間切れ）固まってしまう",
+      "affection": -5,
+      "params": {
+        "composure": -2
+      },
+      "face": "troubled",
+      "reaction": "…私が見ようか？",
+      "innerVoice": "（ソムリエさんも困ってる…）"
+    },
     "choices": [
-      { "id": "a", "grade": "best", "label": "色と香りを確かめ、問題がなければ「お願いします」と伝える", "affection": 6, "params": { "composure": 2, "elegance": 1 }, "face": "smile", "reaction": "慣れてるね。", "innerVoice": "（さりげなくて素敵。任せて正解だった）" },
-      { "id": "b", "grade": "ok", "label": "自信がないので、澪さんに任せてもいいか尋ねる", "affection": 1, "params": { "composure": -1 }, "face": "normal", "reaction": "いいよ、私が見るね。", "innerVoice": "（素直に聞けるのはいいところ。次は一緒にやってみよう）" },
-      { "id": "c", "grade": "bad", "label": "「好みの味と違うので替えてください」と言う", "affection": -7, "params": { "composure": -2, "elegance": -1 }, "face": "troubled", "reaction": "えっ…それは、ちょっと…。", "innerVoice": "（テイスティングは好みで替えるものじゃないのに…！）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "香りを確かめ、問題なければ「お願いします」と伝える",
+        "affection": 6,
+        "params": {
+          "composure": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "慣れてるね。",
+        "innerVoice": "（さりげなくて素敵。任せて正解だった）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "「澪さん、見てもらえますか？」と相手に任せる",
+        "affection": 1,
+        "params": {
+          "composure": -1
+        },
+        "face": "normal",
+        "reaction": "いいよ、私が見るね。",
+        "innerVoice": "（素直に聞けるのはいいところ。次は一緒にやってみよう）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "一口飲んで、好みより甘ければ別のものに替えてもらう",
+        "affection": -7,
+        "params": {
+          "composure": -2,
+          "elegance": -1
+        },
+        "face": "troubled",
+        "reaction": "えっ…それは、ちょっと…。",
+        "innerVoice": "（テイスティングは好みで替えるものじゃないのに…！）"
+      }
     ],
     "explain": "テイスティングは、ワインが傷んでいないかを確かめるためのもの。問題がなければそのまま注いでもらう",
     "reason": "味の好みで替えてもらうものではない。わからなければソムリエに任せてもよい"
   },
   {
-    "id": "mio_15_leave", "index": 15, "phase": "after", "courseName": "会計・退店", "type": "choice",
+    "id": "mio_15_leave",
+    "index": 15,
+    "phase": "after",
+    "courseName": "会計・退店",
+    "type": "choice",
     "promptText": "コーヒーを飲み終え、そろそろお店を出る時間だ。",
-    "backgroundId": "table", "encyclopediaId": "leaving",
+    "backgroundId": "table",
+    "encyclopediaId": "leaving",
     "choices": [
-      { "id": "a", "grade": "best", "label": "テーブルで会計を済ませ、ナプキンは軽くたたんでテーブルに置く", "affection": 5, "params": { "elegance": 1, "composure": 2 }, "face": "smile", "reaction": "ごちそうさまでした。いいお店だったね。", "innerVoice": "（最後までスマート。また来たいな）" },
-      { "id": "b", "grade": "ok", "label": "会計のために、レジを探して店内を歩き回る", "affection": -3, "params": { "composure": -2 }, "face": "normal", "reaction": "あ、お会計は席でできるみたいだよ。", "innerVoice": "（ちょっと落ち着かない感じだったな）" },
-      { "id": "c", "grade": "bad", "label": "ナプキンを元の折り目通りに、きっちりたたみ直す", "affection": -6, "params": { "elegance": -1 }, "face": "troubled", "reaction": "…きっちりたたむんだね。", "innerVoice": "（それ、お店に『不満でした』って意味になっちゃう…）" }
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "席で会計を済ませ、ナプキンは軽くたたんでテーブルに置く",
+        "affection": 5,
+        "params": {
+          "elegance": 1,
+          "composure": 2
+        },
+        "face": "smile",
+        "reaction": "ごちそうさまでした。いいお店だったね。",
+        "innerVoice": "（最後までスマート。また来たいな）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "先に席を立ち、レジを探して会計を済ませる",
+        "affection": -3,
+        "params": {
+          "composure": -2
+        },
+        "face": "normal",
+        "reaction": "あ、お会計は席でできるみたいだよ。",
+        "innerVoice": "（ちょっと落ち着かない感じだったな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "席で会計を済ませ、ナプキンは元の折り目どおりにたたむ",
+        "affection": -6,
+        "params": {
+          "elegance": -1
+        },
+        "face": "troubled",
+        "reaction": "…きっちりたたむんだね。",
+        "innerVoice": "（それ、お店に『不満でした』って意味になっちゃう…）"
+      }
     ],
     "explain": "会計は席で済ませ、ナプキンは軽くたたんでテーブルの上に置く",
     "reason": "きっちりたたみ直すと、「料理やサービスに満足しなかった」という意味に受け取られることがある"

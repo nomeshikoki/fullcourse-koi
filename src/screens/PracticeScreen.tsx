@@ -3,7 +3,7 @@ import type { ChoiceOption, PhaseType, SaveData, SceneData, TableItemId } from '
 import { PHASE_LABEL, allScenes } from '../data';
 import { GRADE_MARK, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
-import TableArt, { TABLE_ITEM_NAME } from '../components/TableArt';
+import TableArt, { positionName } from '../components/TableArt';
 import { RichText } from '../components/ui';
 
 type Range = 'all' | 'weak' | PhaseType;
@@ -20,6 +20,7 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<ChoiceOption | null>(null);
   const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
+  const [tapSelItem, setTapSelItem] = useState<TableItemId | null>(null);
   const [score, setScore] = useState(0);
   const scenesAll = allScenes();
 
@@ -72,12 +73,13 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
   const answer = (c: ChoiceOption) => {
     setPicked(c);
     setTapSel(null);
+    setTapSelItem(null);
     const ok = c.grade === 'best';
     if (ok) setScore(s => s + 1);
     onResult(scene.id, scene.encyclopediaId, ok);
     if (save.settings.soundEnabled) (ok ? sfx.good : c.grade === 'ok' ? sfx.ok : sfx.bad)();
   };
-  const onTap = (id: TableItemId) => { const c = scene.choices.find(x => x.targetItems?.includes(id)); if (c) setTapSel(c); };
+  const onTap = (id: TableItemId) => { const c = scene.choices.find(x => x.targetItems?.includes(id)); if (c) { setTapSel(c); setTapSelItem(id); } };
 
   return (
     <div className="screen practice">
@@ -90,11 +92,11 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
         <p className="narration"><RichText text={scene.promptText} /></p>
         {scene.type === 'table_tap' && (
           <TableArt items={scene.tableItems ?? []} tappable={picked ? [] : scene.choices.flatMap(c => c.targetItems ?? [])}
-            selected={(picked ?? tapSel)?.targetItems} onTap={picked ? undefined : onTap} />
+            selected={picked ? picked.targetItems : tapSelItem ? [tapSelItem] : []} onTap={picked ? undefined : onTap} />
         )}
         {!picked && (scene.type === 'table_tap' ? (
           <div className="tap-confirm">
-            <p className="tap-hint">{tapSel ? <>選択中：<b>{tapSel.targetItems!.map(x => TABLE_ITEM_NAME[x]).join('・')}</b></> : '使うカトラリーをタップしてください。'}</p>
+            <p className="tap-hint">{tapSel ? <>選択中：<b>{positionName(tapSelItem!, scene.tableItems ?? [])}</b></> : '使うカトラリーをタップしてください。'}</p>
             <button className="btn btn-primary" disabled={!tapSel} onClick={() => tapSel && answer(tapSel)}>これに決める</button>
           </div>
         ) : (
