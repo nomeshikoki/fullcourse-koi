@@ -151,7 +151,7 @@ export function SettingsScreen({ save, onChange, onReset, onBack }: {
           </div>
         </div>
         <label className="setting-row">
-          <span>ハプニングの制限時間（5秒）<small>オフにすると時間切れになりません</small></span>
+          <span>ハプニングの制限時間（10秒）<small>オフにすると時間切れになりません</small></span>
           <input type="checkbox" className="switch" checked={st.timerEnabled} onChange={e => onChange({ ...st, timerEnabled: e.target.checked })} />
         </label>
         <label className="setting-row">

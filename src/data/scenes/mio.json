@@ -596,7 +596,7 @@
     "promptText": "スープを飲み終えて手を動かした拍子に、ナプキンが床に落ちてしまった！",
     "backgroundId": "table",
     "encyclopediaId": "dropped",
-    "timeLimitSec": 5,
+    "timeLimitSec": 10,
     "timeoutOption": {
       "id": "timeout",
       "grade": "bad",
@@ -976,7 +976,7 @@
     "promptText": "デザートワインを頼むと、[[ソムリエ]]がこちらのグラスに少しだけ注いだ。[[テイスティング]]を任されたようだ！",
     "backgroundId": "table",
     "encyclopediaId": "tasting",
-    "timeLimitSec": 5,
+    "timeLimitSec": 10,
     "timeoutOption": {
       "id": "timeout",
       "grade": "bad",
