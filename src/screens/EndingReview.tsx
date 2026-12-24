@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import type { AnswerRecord, CharacterId, ParamKey, Rank, SaveData } from '../types';
-import { CHARACTERS, ENDING_RULE, PARAM_TYPE, findScene } from '../data';
+import type { AnswerRecord, CharacterId, Cuisine, ParamKey, Rank, SaveData, ScenarioId } from '../types';
+import { CHARACTERS, ENDING_RULE, PARAM_TYPE, findScenario, findScene } from '../data';
 import { GRADE_MARK } from '../lib/engine';
 import { canShareFiles, makeShareImage, shareImage, xIntentUrl } from '../lib/share';
 import CharacterArt from '../components/CharacterArt';
 import { Radar, RichText } from '../components/ui';
 
 export interface PlayResult {
+  scenarioId: ScenarioId;
   characterId: CharacterId;
   answers: AnswerRecord[];
   rank: Rank;
@@ -16,36 +17,54 @@ export interface PlayResult {
   endedEarly: boolean;
 }
 
-export function Still() {
+export function Still({ caption, cuisine, dressColor }: { caption: string; cuisine: Cuisine; dressColor: string }) {
+  const night = cuisine === 'washoku' ? ['#14203a', '#3a3a5a'] : ['#1b1a3a', '#5a2a3c'];
   return (
     <div className="still">
       <svg viewBox="0 0 300 200" aria-hidden className="still-bg">
         <defs>
-          <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1a3a" /><stop offset="1" stopColor="#5a2a3c" /></linearGradient>
+          <linearGradient id={`night-${cuisine}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={night[0]} /><stop offset="1" stopColor={night[1]} /></linearGradient>
         </defs>
-        <rect width="300" height="200" fill="url(#night)" />
-        {Array.from({ length: 26 }).map((_, i) => (
-          <circle key={i} cx={(i * 53) % 300} cy={40 + ((i * 37) % 120)} r={3 + (i % 4) * 2} fill="#f3c98b" opacity={0.15 + (i % 5) * 0.07} />
-        ))}
-        <path d="M0 170 Q150 150 300 170 L300 200 L0 200 Z" fill="#2a1a26" />
+        <rect width="300" height="200" fill={`url(#night-${cuisine})`} />
+        {cuisine === 'washoku' ? (
+          <>
+            <circle cx="240" cy="42" r="18" fill="#f6efd9" opacity="0.9" />
+            {Array.from({ length: 9 }).map((_, i) => (
+              <g key={i}>
+                <rect x={8 + i * 34} y={118 - (i % 2) * 6} width="14" height="20" rx="6" fill="#f3c98b" opacity="0.8" />
+                <rect x={8 + i * 34} y={140 - (i % 2) * 6} width="14" height="20" rx="6" fill="#f3c98b" opacity="0.18" />
+              </g>
+            ))}
+            <path d="M0 150 Q150 140 300 150 L300 200 L0 200 Z" fill="#1a2a3a" />
+            <path d="M0 160 Q150 152 300 160" stroke="#6a7aa0" strokeWidth="1" fill="none" opacity="0.6" />
+          </>
+        ) : (
+          <>
+            {Array.from({ length: 26 }).map((_, i) => (
+              <circle key={i} cx={(i * 53) % 300} cy={40 + ((i * 37) % 120)} r={3 + (i % 4) * 2} fill="#f3c98b" opacity={0.15 + (i % 5) * 0.07} />
+            ))}
+            <path d="M0 170 Q150 150 300 170 L300 200 L0 200 Z" fill="#2a1a26" />
+          </>
+        )}
       </svg>
-      <CharacterArt face="smile" className="still-char" />
-      <div className="still-caption">「来月、行ってみたいお店があるんだけど…一緒にどう？」</div>
+      <CharacterArt face="smile" dressColor={dressColor} className="still-char" />
+      <div className="still-caption">{caption}</div>
     </div>
   );
 }
 
 export function EndingScreen({ result, onNext }: { result: PlayResult; onNext: () => void }) {
   const ch = CHARACTERS.find(c => c.id === result.characterId)!;
-  const line = result.rank === 'C' ? ch.endingLines.C : ch.endingLines[result.rank][result.dominant];
+  const sc = findScenario(result.scenarioId);
+  const line = result.rank === 'C' ? sc.endingLines.C : sc.endingLines[result.rank][result.dominant];
   const face = result.rank === 'C' ? 'troubled' : result.rank === 'B' ? 'normal' : 'smile';
   return (
     <div className={`screen ending rank-${result.rank}`}>
       <div className="ending-rank">ENDING <b>{result.rank}</b></div>
-      {result.rank === 'S' ? <Still /> : <div className="ending-stage"><CharacterArt face={face} className="char" /></div>}
+      {result.rank === 'S' ? <Still caption={sc.stillCaption} cuisine={sc.cuisine} dressColor={sc.dressColor} /> : <div className={`ending-stage ending-${sc.cuisine}`}><CharacterArt face={face} dressColor={sc.dressColor} className="char" /></div>}
       <div className="dialog">
         <div className="speech"><span className="speech-name">{ch.name}</span><p>「{line}」</p></div>
-        <p className="narration">{ch.endingScenes[result.rank]}</p>
+        <p className="narration">{sc.endingScenes[result.rank]}</p>
         {result.rank === 'S' && <p className="unlock-note">スチルをギャラリーに登録しました</p>}
         <p className="unlock-note">次のプレイから、相手の「本音」が見えるようになります</p>
         <button className="btn btn-primary" onClick={onNext}>振り返りへ</button>
@@ -58,15 +77,16 @@ export function ReviewScreen({ result, save, onToggleWeak, onRetry, onTitle }: {
   result: PlayResult; save: SaveData; onToggleWeak: (id: string) => void; onRetry: () => void; onTitle: () => void;
 }) {
   const ch = CHARACTERS.find(c => c.id === result.characterId)!;
+  const sc = findScenario(result.scenarioId);
   const misses = result.answers.filter(a => a.option.grade !== 'best');
   const [busy, setBusy] = useState(false);
   const [img, setImg] = useState<{ blob: Blob; url: string } | null>(null);
   const typeName = PARAM_TYPE[result.dominant];
-  const text = `「フルコースの恋、作法はひとくち分」で${ch.name}とのディナーはランク${result.rank}！ 私は「${typeName}」でした。`;
+  const text = `「フルコースの恋、作法はひとくち分」の${sc.label}、${ch.name}とのディナーはランク${result.rank}！ 私は「${typeName}」でした。`;
 
   const doShare = async () => {
     setBusy(true);
-    const blob = await makeShareImage({ characterName: ch.name, rank: result.rank, typeName, ratios: result.ratios });
+    const blob = await makeShareImage({ characterName: ch.name, scenarioLabel: sc.label, rank: result.rank, typeName, ratios: result.ratios });
     setImg({ blob, url: URL.createObjectURL(blob) });
     setBusy(false);
   };

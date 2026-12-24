@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import type { ChoiceOption, PhaseType, SaveData, SceneData, TableItemId } from '../types';
-import { PHASE_LABEL, allScenes } from '../data';
+import type { ChoiceOption, Cuisine, PhaseType, SaveData, SceneData, TableItemId } from '../types';
+import { CUISINE_LABEL, PHASE_LABEL, SCENARIOS, allScenes, scenarioOfScene } from '../data';
 import { GRADE_MARK, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
 import TableArt, { positionName } from '../components/TableArt';
@@ -22,10 +22,12 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
   const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
   const [tapSelItem, setTapSelItem] = useState<TableItemId | null>(null);
   const [score, setScore] = useState(0);
+  const [cuisine, setCuisine] = useState<Cuisine>('french');
   const scenesAll = allScenes();
+  const inCuisine = SCENARIOS.filter(sc => sc.cuisine === cuisine).flatMap(sc => sc.scenes);
 
   const start = (r: Range) => {
-    const list = r === 'all' ? scenesAll : r === 'weak' ? scenesAll.filter(s => save.weakSceneIds.includes(s.id)) : scenesAll.filter(s => s.phase === r);
+    const list = r === 'all' ? inCuisine : r === 'weak' ? scenesAll.filter(s => save.weakSceneIds.includes(s.id)) : inCuisine.filter(s => s.phase === r);
     setQueue(list);
     setI(0); setPicked(null); setScore(0);
   };
@@ -43,12 +45,17 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
       <div className="screen">
         <header className="sub-head"><button className="icon-btn" onClick={onBack} aria-label="戻る">←</button><h2>練習モード</h2></header>
         <p className="lead">ストーリーなしで、マナーの問題だけを解きます。答えるとすぐに解説が出ます。好感度は変化しません。</p>
-        <div className="range-list">
-          <button className="btn btn-primary" onClick={() => start('all')}>全問（{scenesAll.length}問）</button>
-          <button className="btn" disabled={weakN === 0} onClick={() => start('weak')}>苦手リストだけ（{weakN}問）</button>
-          {(Object.keys(PHASE_LABEL) as PhaseType[]).map(p => (
-            <button key={p} className="btn btn-ghost" onClick={() => start(p)}>{PHASE_LABEL[p]}（{scenesAll.filter(s => s.phase === p).length}問）</button>
+        <div className="seg seg-wide" role="tablist" aria-label="料理の種類">
+          {(['french', 'washoku'] as Cuisine[]).map(c => (
+            <button key={c} role="tab" aria-selected={cuisine === c} className={cuisine === c ? 'on' : ''} onClick={() => setCuisine(c)}>{CUISINE_LABEL[c]}</button>
           ))}
+        </div>
+        <div className="range-list">
+          <button className="btn btn-primary" onClick={() => start('all')}>{CUISINE_LABEL[cuisine]}の全問（{inCuisine.length}問）</button>
+          {(Object.keys(PHASE_LABEL) as PhaseType[]).map(p => (
+            <button key={p} className="btn btn-ghost" onClick={() => start(p)}>{PHASE_LABEL[p]}（{inCuisine.filter(s => s.phase === p).length}問）</button>
+          ))}
+          <button className="btn" disabled={weakN === 0} onClick={() => start('weak')}>苦手リストだけ（{weakN}問）</button>
         </div>
       </div>
     );
@@ -86,12 +93,12 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
       <header className="sub-head">
         <button className="icon-btn" onClick={() => setQueue(null)} aria-label="やめる">✕</button>
         <h2>練習 {i + 1}/{queue.length}</h2>
-        <span className="muted">{PHASE_LABEL[scene.phase]}・{scene.courseName}</span>
+        <span className="muted">{scenarioOfScene(scene.id)?.label}・{scene.courseName}</span>
       </header>
       <div className="card">
         <p className="narration"><RichText text={scene.promptText} /></p>
         {scene.type === 'table_tap' && (
-          <TableArt items={scene.tableItems ?? []} tappable={picked ? [] : scene.choices.flatMap(c => c.targetItems ?? [])}
+          <TableArt table={scene.tableId} items={scene.tableItems ?? []} tappable={picked ? [] : scene.choices.flatMap(c => c.targetItems ?? [])}
             selected={picked ? picked.targetItems : tapSelItem ? [tapSelItem] : []} onTap={picked ? undefined : onTap} />
         )}
         {!picked && (scene.type === 'table_tap' ? (

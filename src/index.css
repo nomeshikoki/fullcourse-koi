@@ -232,3 +232,31 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .progress-num small { color: #e9d8b4; font-family: var(--sans); font-size: .75rem; }
 .enc-item + .enc-item { border-top: 1px dashed var(--line); padding-top: 8px; }
 .enc-item { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- お店の選択 ---------- */
+.venue-card { text-align: left; border-radius: 16px; padding: 16px; cursor: pointer; border: 1.5px solid var(--line); color: #f6eee2; display: flex; flex-direction: column; gap: 4px; }
+.venue-card p { margin: 0; font-size: .9rem; opacity: .9; }
+.venue-french { background: linear-gradient(135deg, #5e1d26, #2a1116); border-color: var(--gold); }
+.venue-washoku { background: linear-gradient(135deg, #2f3d2a, #1d2433); border-color: #b9b27b; }
+.venue-label { font-size: .8rem; color: var(--gold); font-weight: 700; letter-spacing: .1em; }
+.venue-washoku .venue-label { color: #d9d4a2; }
+.venue-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.venue-meta { font-size: .8rem; opacity: .8; margin-top: 4px; }
+.intro-label { font-family: var(--serif); color: var(--gold); letter-spacing: .3em; text-align: center; margin-bottom: 24px; }
+.intro-washoku { background: linear-gradient(#141b26, #2f3d2a); }
+.intro-washoku .intro-label, .intro-washoku .intro-next { color: #d9d4a2; }
+
+/* ---------- 和室の背景 ---------- */
+.stage.bg-washitsu { background:
+  repeating-linear-gradient(90deg, transparent 0 58px, rgba(90,70,40,.55) 58px 62px),
+  repeating-linear-gradient(0deg, transparent 0 46px, rgba(90,70,40,.35) 46px 49px),
+  linear-gradient(180deg, #efe6cf 0%, #e6dab8 70%, #d8c99e 100%); }
+.stage.bg-washitsu::after { background: linear-gradient(180deg, #cfc78f, #b9b27b); }
+.ending-stage.ending-washoku { background: linear-gradient(#1d2433, #2f3d2a); }
+
+/* ---------- 練習・ギャラリー・図鑑 ---------- */
+.seg-wide { width: 100%; }
+.seg-wide button { flex: 1; padding: 10px; font-weight: 700; }
+.gallery-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.gallery-label { font-size: .85rem; font-weight: 700; min-width: 4.5em; }
+.enc-group { display: flex; flex-direction: column; gap: 8px; }

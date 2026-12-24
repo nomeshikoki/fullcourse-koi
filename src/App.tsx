@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { AnswerRecord, CharacterData, CharacterId, SaveData } from './types';
-import { CHARACTERS, SCENARIOS } from './data';
+import type { AnswerRecord, SaveData, ScenarioData } from './types';
+import { CHARACTERS, findScenario } from './data';
 import { clamp, dominantParam, finalRank, paramRatios, rawAffection } from './lib/engine';
 import { clearSave, initialSave, loadSave, writeSave } from './lib/save';
 import { GlossaryProvider } from './components/ui';
@@ -12,7 +12,7 @@ import { EncyclopediaScreen, GalleryScreen, SettingsScreen, SourcesScreen, WeakS
 
 type Screen =
   | { name: 'title' } | { name: 'intro' }
-  | { name: 'game'; character: CharacterData; run: number }
+  | { name: 'game'; scenario: ScenarioData; run: number }
   | { name: 'ending'; result: PlayResult } | { name: 'review'; result: PlayResult }
   | { name: 'practice'; range?: 'weak' }
   | { name: 'encyclopedia' } | { name: 'gallery' } | { name: 'weak' } | { name: 'sources' } | { name: 'settings' };
@@ -31,16 +31,16 @@ export default function App() {
   const unlock = (encId: string) => update(s => ({ ...s, encyclopediaUnlocked: uniq([...s.encyclopediaUnlocked, encId]) }));
   const title = () => setScreen({ name: 'title' });
 
-  const finish = (characterId: CharacterId, answers: AnswerRecord[], endedEarly: boolean) => {
-    const scenes = SCENARIOS[characterId]!;
-    const ratios = paramRatios(answers, scenes);
+  const finish = (scenario: ScenarioData, answers: AnswerRecord[], endedEarly: boolean) => {
+    const { characterId, id: scenarioId } = scenario;
+    const ratios = paramRatios(answers, scenario.scenes);
     const rank = endedEarly ? 'C' : finalRank(answers);
-    const result: PlayResult = { characterId, answers, rank, dominant: dominantParam(ratios), ratios, finalAffection: clamp(rawAffection(answers)), endedEarly };
+    const result: PlayResult = { scenarioId, characterId, answers, rank, dominant: dominantParam(ratios), ratios, finalAffection: clamp(rawAffection(answers)), endedEarly };
     update(s => ({
       ...s,
-      clearedEndings: [...s.clearedEndings, { characterId, rank, clearedAt: new Date().toISOString() }],
-      unlockedStills: rank === 'S' ? uniq([...s.unlockedStills, characterId]) : s.unlockedStills,
-      innerVoiceUnlocked: uniq([...s.innerVoiceUnlocked, characterId]),
+      clearedEndings: [...s.clearedEndings, { scenarioId, characterId, rank, clearedAt: new Date().toISOString() }],
+      unlockedStills: rank === 'S' ? uniq([...s.unlockedStills, scenarioId]) : s.unlockedStills,
+      innerVoiceUnlocked: uniq([...s.innerVoiceUnlocked, scenarioId]),
       weakSceneIds: uniq([...s.weakSceneIds, ...answers.filter(a => a.option.grade !== 'best').map(a => a.sceneId)]),
     }));
     setScreen({ name: 'ending', result });
@@ -51,16 +51,16 @@ export default function App() {
   let body;
   switch (screen.name) {
     case 'title': body = <TitleScreen save={save} onGo={go} />; break;
-    case 'intro': body = <IntroScreen onBack={title} onStart={c => setScreen({ name: 'game', character: c, run: Date.now() })} />; break;
+    case 'intro': body = <IntroScreen save={save} onBack={title} onStart={sc => setScreen({ name: 'game', scenario: sc, run: Date.now() })} />; break;
     case 'game': body = (
-      <GameScreen key={screen.run} character={screen.character} save={save} onUnlock={unlock} onQuit={title}
-        onFinish={(a, early) => finish(screen.character.id, a, early)} />
+      <GameScreen key={screen.run} character={CHARACTERS.find(c => c.id === screen.scenario.characterId)!} scenario={screen.scenario}
+        save={save} onUnlock={unlock} onQuit={title} onFinish={(a, early) => finish(screen.scenario, a, early)} />
     ); break;
     case 'ending': body = <EndingScreen result={screen.result} onNext={() => setScreen({ name: 'review', result: screen.result })} />; break;
     case 'review': body = (
       <ReviewScreen result={screen.result} save={save}
         onToggleWeak={id => update(s => ({ ...s, weakSceneIds: s.weakSceneIds.includes(id) ? s.weakSceneIds.filter(x => x !== id) : [...s.weakSceneIds, id] }))}
-        onRetry={() => setScreen({ name: 'game', character: CHARACTERS.find(c => c.id === screen.result.characterId)!, run: Date.now() })}
+        onRetry={() => setScreen({ name: 'game', scenario: findScenario(screen.result.scenarioId), run: Date.now() })}
         onTitle={title} />
     ); break;
     case 'practice': body = (

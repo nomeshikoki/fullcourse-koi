@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "wa_01a_seat",
+    "index": 1,
+    "phase": "intro",
+    "courseName": "入室・着席",
+    "type": "choice",
+    "promptText": "[[仲居さん]]に案内され、和室の個室に入った。[[床の間]]の前の席と、入口に近い席がある。澪さんにはどちらを勧める？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_seat",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "床の間の前の席",
+        "affection": 2,
+        "params": {
+          "consideration": 2
+        },
+        "face": "smile",
+        "reaction": "ありがとう。じゃあ、こちらに。",
+        "innerVoice": "（迷わず床の間の前を勧めてくれた。わかってる人だ）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "入口に近い席",
+        "affection": -9,
+        "params": {
+          "consideration": -2
+        },
+        "face": "troubled",
+        "reaction": "…あ、うん。じゃあこっちに座るね。",
+        "innerVoice": "（床の間側を勧めてくれると思ってたな…）"
+      }
+    ],
+    "explain": "床の間の前（入口から遠い席）が上座。もてなす相手に勧める",
+    "reason": "和室では床の間に近い席が上座、入口に近い席が下座とされる"
+  },
+  {
+    "id": "wa_01b_zabuton",
+    "index": 1,
+    "phase": "intro",
+    "courseName": "入室・着席",
+    "type": "choice",
+    "promptText": "自分も座布団に座る。どう座る？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_zabuton",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "横に座ってから、手をついてにじって座る",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "（澪さんが小さくうなずいた）",
+        "innerVoice": "（座り方がきれい。和室にも慣れてるのかな）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "座布団の位置を整えてから座る",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（仲居さんが少し困った顔をした）",
+        "innerVoice": "（座布団はお店が整えてくれてるのに…）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "座布団の上に立ってから、腰を下ろす",
+        "affection": -9,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…あ、座布団、踏んじゃった。",
+        "innerVoice": "（座布団は踏まないものなんだけどな…）"
+      }
+    ],
+    "explain": "座布団は踏まず、いったん横に座ってから、手をついて膝から乗るように座る。位置は動かさない",
+    "reason": "座布団を踏むのは、もてなしの気持ちを踏みつけることになるとされる。位置はお店が整えているので、勝手に動かさない"
+  },
+  {
+    "id": "wa_02_oshibori",
+    "index": 2,
+    "phase": "intro",
+    "courseName": "おしぼり",
+    "type": "choice",
+    "promptText": "温かいおしぼりが出てきた。どう使う？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_oshibori",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "手を拭いたら、軽くたたんで脇に置く",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "温かいおしぼり、ほっとするね。",
+        "innerVoice": "（使い方がきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "手を拭いて、広げたまま置いておく",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんのおしぼりはきれいにたたまれている）",
+        "innerVoice": "（広げたままだと、ちょっと散らかって見えるかな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "手のついでに、顔や首も拭く",
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…さっぱりした？",
+        "innerVoice": "（それ、おじさんっぽいかも…）"
+      }
+    ],
+    "explain": "おしぼりは手を拭くためのもの。使った後は軽くたたんで置く",
+    "reason": "顔や首を拭くのは見た目がよくない。たたんでおくと卓上がすっきりする"
+  },
+  {
+    "id": "wa_03a_receive",
+    "index": 3,
+    "phase": "appetizer",
+    "courseName": "お酌",
+    "type": "choice",
+    "promptText": "仲居さんがビールを注いでくれる。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_oshaku",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "グラスを両手で持ち、少し傾けて受ける",
+        "affection": 2,
+        "params": {
+          "consideration": 1,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "じゃあ、乾杯しようか。",
+        "innerVoice": "（受け方が丁寧で素敵）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "グラスを置いたまま注いでもらう",
+        "affection": -2,
+        "params": {
+          "consideration": -1
+        },
+        "face": "normal",
+        "reaction": "（仲居さんが少し注ぎにくそうだ）",
+        "innerVoice": "（グラスは持って受けたほうがいいのにな）"
+      }
+    ],
+    "explain": "お酌を受けるときは、グラスを両手で持ち上げて受ける",
+    "reason": "置いたままだと相手が注ぎにくく、受ける気持ちも伝わりにくい"
+  },
+  {
+    "id": "wa_03b_pour",
+    "index": 3,
+    "phase": "appetizer",
+    "courseName": "お酌",
+    "type": "choice",
+    "promptText": "澪さんのグラスのビールが、半分ほどに減ってきた。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_oshaku",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "飲み終えるのを待って、両手で注ぐ",
+        "affection": 2,
+        "params": {
+          "consideration": 2
+        },
+        "face": "smile",
+        "reaction": "ありがとう。注ぐの上手だね。",
+        "innerVoice": "（タイミングを見てくれてる）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "片手でビンを持って注ぐ",
+        "affection": -2,
+        "params": {
+          "consideration": -1
+        },
+        "face": "normal",
+        "reaction": "あ、ありがとう。",
+        "innerVoice": "（片手だと、ちょっとぞんざいに見えるかな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "減ってきたので、すぐに注ぎ足す",
+        "affection": -9,
+        "params": {
+          "consideration": -2
+        },
+        "face": "troubled",
+        "reaction": "あ、まだ残ってたんだけど…。",
+        "innerVoice": "（注ぎ足すと、ぬるくなっちゃう…）"
+      }
+    ],
+    "explain": "相手のグラスが空いてから、ビンを両手で持って注ぐ",
+    "reason": "注ぎ足しは味が落ちるため嫌われることがある。両手で注ぐと丁寧な印象になる"
+  },
+  {
+    "id": "wa_04a_hashi",
+    "index": 4,
+    "phase": "appetizer",
+    "courseName": "箸",
+    "type": "choice",
+    "promptText": "さあ、いただこう。箸をどう取り上げる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_hashi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "右手で取り、左手で支えて持ちかえる",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "いただきます。",
+        "innerVoice": "（箸の取り方がきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "右手だけで、そのまま持つ",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "いただきます。",
+        "innerVoice": "（片手だけだと、少し雑に見えるかも）"
+      }
+    ],
+    "explain": "右手で箸を上から取り、左手で下から支え、右手を下に回して持ちかえる",
+    "reason": "片手でそのまま持つより、所作が美しく見える"
+  },
+  {
+    "id": "wa_04b_hashioki",
+    "index": 4,
+    "phase": "appetizer",
+    "courseName": "箸",
+    "type": "choice",
+    "promptText": "話をするので、箸をいったん置きたい。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_hashi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "箸置きに、先を左に向けて置く",
+        "affection": 3,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "それでね…（話が弾んだ）",
+        "innerVoice": "（箸の置き方まできれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "箸置きを使わず、お膳の上に置く",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんの箸は箸置きにある）",
+        "innerVoice": "（箸置き、目の前にあるのに）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "器の上に、渡すように置く",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あ、もう食べ終わり？",
+        "innerVoice": "（器に渡すと「もういりません」って意味になっちゃう…）"
+      }
+    ],
+    "explain": "箸は箸置きに、先を左に向けて置く",
+    "reason": "器の上に渡す「渡し箸」は、食事を終えた合図とされる嫌い箸の一つ。箸が転がり落ちることもある"
+  },
+  {
+    "id": "wa_05_talk1",
+    "index": 5,
+    "phase": "appetizer",
+    "courseName": "会話①",
+    "type": "conversation",
+    "promptText": "[[先付]]を食べながら、澪さんが「このお部屋、落ち着くね」と言った。何と返す？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_talk",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "「掛け軸の花、季節のものですね」",
+        "affection": 4,
+        "params": {
+          "composure": 1
+        },
+        "face": "smile",
+        "reaction": "本当だ。よく気づいたね。",
+        "innerVoice": "（そういうところを見てくれるの、うれしい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "「正座、もう足がしびれそうです」",
+        "affection": 1,
+        "params": {
+          "composure": -1
+        },
+        "face": "normal",
+        "reaction": "ふふ、崩して大丈夫だよ。",
+        "innerVoice": "（正直なのはいいけど、ちょっと心配になっちゃう）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "「料亭って、やっぱり高いんでしょうね」",
+        "affection": -7,
+        "params": {
+          "composure": -2
+        },
+        "face": "troubled",
+        "reaction": "あ…そう、だね。",
+        "innerVoice": "（お金の話は、今はしたくなかったな…）"
+      }
+    ],
+    "explain": "部屋のしつらえや料理など、その場を楽しむ話題を選ぶ",
+    "reason": "値段の話は相手に気を遣わせてしまう。掛け軸や花など季節のしつらえは、和の席の話題にちょうどよい"
+  },
+  {
+    "id": "wa_06a_wan",
+    "index": 6,
+    "phase": "appetizer",
+    "courseName": "椀物",
+    "type": "choice",
+    "promptText": "[[椀物]]（吸い物）が運ばれてきた。蓋を開けたい。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_wan",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "左手で椀を押さえ、右手で開けてしずくを落とす",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "いい香り。",
+        "innerVoice": "（開け方が丁寧）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "右手だけで、蓋を真上に持ち上げる",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（蓋のしずくがお膳に落ちた）",
+        "innerVoice": "（片手だと、しずくがこぼれちゃうよ）"
+      }
+    ],
+    "explain": "左手で椀を押さえ、右手で蓋を少しずらして開け、裏のしずくを椀の中に落とす",
+    "reason": "片手で引き上げると椀ごと浮いたり、しずくがお膳に垂れたりする。開きにくいときは、椀の縁を軽く押さえると開けやすい"
+  },
+  {
+    "id": "wa_06b_lid",
+    "index": 6,
+    "phase": "appetizer",
+    "courseName": "椀物",
+    "type": "table_tap",
+    "promptText": "外した蓋を置きたい。どこに置く？ 絵をタップしよう。",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_wan",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "お膳の右の外側",
+        "affection": 3,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "お吸い物、上品な味だね。",
+        "innerVoice": "（蓋の置き場所までわかってる）",
+        "targetItems": [
+          "lid_right_out"
+        ]
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "お膳の左の外側",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんの蓋は右側に置かれている）",
+        "innerVoice": "（右のお椀の蓋は、右に置くものなんだけど）",
+        "targetItems": [
+          "lid_left_out"
+        ]
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "奥の器の上に重ねる",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あっ、器の上に重ねちゃうの…？",
+        "innerVoice": "（器に傷がついちゃう…）",
+        "targetItems": [
+          "lid_on_dish"
+        ]
+      }
+    ],
+    "explain": "右側にある椀の蓋は、内側を上にしてお膳の右外側に置く。左側の器の蓋は左外側に置く",
+    "reason": "器の上に重ねると器を傷つけるおそれがある。内側を上にするのは、しずくでお膳を汚さないため",
+    "tableId": "zen",
+    "tableItems": [
+      "lid_right_out",
+      "lid_left_out",
+      "lid_on_dish"
+    ]
+  },
+  {
+    "id": "wa_07a_sashimi",
+    "index": 7,
+    "phase": "main",
+    "courseName": "向付",
+    "type": "table_tap",
+    "promptText": "[[向付]]（お造り）の盛り合わせ。最初にどれから食べる？ 絵をタップしよう。",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_sashimi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "左手前の白身（鯛）",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "新鮮でおいしいね。",
+        "innerVoice": "（白身から。わかってる）",
+        "targetItems": [
+          "sashimi_white"
+        ]
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "奥の赤身（まぐろ）",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "まぐろ、好きなの？",
+        "innerVoice": "（白身の味がわからなくなっちゃうよ）",
+        "targetItems": [
+          "sashimi_red"
+        ]
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "右手前のえび",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "えびから食べるんだね。",
+        "innerVoice": "（淡白なものからのほうが、味がわかるのに）",
+        "targetItems": [
+          "sashimi_shrimp"
+        ]
+      }
+    ],
+    "explain": "刺身は淡白な白身から食べ、味の濃い赤身へ進む。盛り付けを崩さないよう、手前や左から取る。わさびは刺身に少しのせ、醤油をつけるのが一般的",
+    "reason": "先に味の濃いものを食べると、淡白な白身の味がわかりにくくなる。わさびを醤油に溶くかどうかは、考え方が分かれる",
+    "tableId": "sashimi",
+    "tableItems": [
+      "sashimi_white",
+      "sashimi_red",
+      "sashimi_shrimp"
+    ]
+  },
+  {
+    "id": "wa_07b_tezara",
+    "index": 7,
+    "phase": "main",
+    "courseName": "向付",
+    "type": "choice",
+    "promptText": "刺身に醤油をつけた。口に運ぶまでに垂れそうだ。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_sashimi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "醤油皿を手に持って、口元へ運ぶ",
+        "affection": 3,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "このお醤油、まろやかだね。",
+        "innerVoice": "（小皿を持つの、きれい）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "左手を下に添えて、受けながら運ぶ",
+        "affection": -8,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…（澪さんは小皿を持っている）",
+        "innerVoice": "（手を添えるの、上品に見えて実はマナー違反なんだよね…）"
+      }
+    ],
+    "explain": "醤油皿などの小皿は、手に持って口元へ運んでよい",
+    "reason": "手を受け皿のように添える「手皿」は、上品に見えて実はマナー違反とされる。こぼれたしずくが手につく"
+  },
+  {
+    "id": "wa_08_yakimono",
+    "index": 8,
+    "phase": "main",
+    "courseName": "焼物",
+    "type": "choice",
+    "promptText": "[[焼物]]は鮎の塩焼き。上の身を食べ終えた。どうする？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_yakimono",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "中骨をはずして奥に置き、下の身を食べる",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "きれいに食べるね。",
+        "innerVoice": "（骨のはずし方、上手）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "魚を裏返して、下の身を食べる",
+        "affection": -6,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あ…裏返すんだ。",
+        "innerVoice": "（焼き魚は裏返さないものなのに…）"
+      },
+      {
+        "id": "c",
+        "grade": "ok",
+        "label": "骨のすき間から、下の身をほぐして食べる",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "鮎、おいしいね。",
+        "innerVoice": "（骨をはずしたほうが、きれいに食べられるのに）"
+      }
+    ],
+    "explain": "上の身を食べたら、頭を押さえて中骨をはずし、皿の奥に置いてから下の身を食べる。魚は裏返さない",
+    "reason": "裏返すと盛り付けが崩れ、見た目もよくない。漁師町などでは「舟が転覆する」として縁起が悪いとされることもある"
+  },
+  {
+    "id": "wa_09_happening_bone",
+    "index": 9,
+    "phase": "main",
+    "courseName": "ハプニング①",
+    "type": "happening",
+    "promptText": "口の中に小骨が残ってしまった！（[[懐紙]]は持ってきている）",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_kaishi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "懐紙で口元を隠して取り出し、包んで置く",
+        "affection": 6,
+        "params": {
+          "composure": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "懐紙、持ってるんだ。素敵。",
+        "innerVoice": "（慌てないのが大人だな）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "指でつまんで取り出し、皿の端に置く",
+        "affection": -4,
+        "params": {
+          "composure": -1,
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "大丈夫？",
+        "innerVoice": "（指で直接出すのは、ちょっと見えちゃうよ）"
+      }
+    ],
+    "explain": "口から出すものは、懐紙や手で口元を隠して取り出し、懐紙に包んで皿の端に置く",
+    "reason": "指でそのまま出すのは見た目がよくない。懐紙は口元や器を拭くのにも使える",
+    "timeLimitSec": 10,
+    "timeoutOption": {
+      "id": "timeout",
+      "grade": "bad",
+      "label": "（時間切れ）固まってしまう",
+      "affection": -5,
+      "params": {
+        "composure": -2
+      },
+      "face": "troubled",
+      "reaction": "…大丈夫？ お水、頼もうか？",
+      "innerVoice": "（固まっちゃった。ちょっとかわいそう）"
+    }
+  },
+  {
+    "id": "wa_10_agemono",
+    "index": 10,
+    "phase": "main",
+    "courseName": "揚物",
+    "type": "choice",
+    "promptText": "[[揚物]]は天ぷらの盛り合わせ。どこから食べる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_agemono",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "手前にあるものから順に",
+        "affection": 5,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "さくさくだね。",
+        "innerVoice": "（盛り付けを崩さない食べ方、きれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "好きなものを、奥から抜き出して",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（天ぷらの山が少し崩れた）",
+        "innerVoice": "（奥から取ると、盛り付けが崩れちゃう）"
+      }
+    ],
+    "explain": "天ぷらなど盛り合わせの料理は、盛り付けを崩さないよう手前（上）から順に食べる",
+    "reason": "奥や下から抜き取ると山が崩れ、料理人が整えた盛り付けの美しさが失われる"
+  },
+  {
+    "id": "wa_11a_meal",
+    "index": 11,
+    "phase": "main",
+    "courseName": "食事",
+    "type": "choice",
+    "promptText": "ご飯と[[止椀]]（味噌汁）、[[香の物]]が出てきた。どう食べる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_meal",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "汁物を一口飲んでから、交互に食べる",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "ご飯、つやつやだね。",
+        "innerVoice": "（汁物から。きれいな食べ方）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "ご飯だけを、先に食べきる",
+        "affection": -2,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "お腹すいてた？",
+        "innerVoice": "（交互に食べたほうが、おいしいのに）"
+      }
+    ],
+    "explain": "食事が出たら、まず汁物を一口飲んで箸先を湿らせ、ご飯・汁物・香の物を交互に食べる",
+    "reason": "箸先を湿らせるとご飯粒がつきにくい。交互に食べると、それぞれの味を楽しめる"
+  },
+  {
+    "id": "wa_11b_bowl",
+    "index": 11,
+    "phase": "main",
+    "courseName": "食事",
+    "type": "choice",
+    "promptText": "ご飯茶碗はどうして食べる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_meal",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "茶碗を手に持って食べる",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "おいしいね。",
+        "innerVoice": "（器の持ち方もきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "茶碗は置いたまま、顔を近づけて食べる",
+        "affection": -9,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…お茶碗、持たないの？",
+        "innerVoice": "（それ、犬食いって言われちゃうよ…）"
+      }
+    ],
+    "explain": "茶碗や汁椀、小鉢など手のひらにおさまる器は、手に持って食べる。平皿や大皿は持たない",
+    "reason": "器を置いたまま顔を近づけて食べると「犬食い」と言われ、見た目がよくない"
+  },
+  {
+    "id": "wa_12_talk2",
+    "index": 12,
+    "phase": "main",
+    "courseName": "会話②",
+    "type": "conversation",
+    "promptText": "[[女将]]さんが挨拶に来た。「お料理はいかがでしたか？」どう答える？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_talk",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "「器も季節を感じられて、楽しめました」",
+        "affection": 4,
+        "params": {
+          "consideration": 2
+        },
+        "face": "smile",
+        "reaction": "（女将さんがうれしそうに微笑んだ）",
+        "innerVoice": "（器のことまで。女将さん、うれしそう）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "「おいしかったです。量は少なめでしたね」",
+        "affection": -3,
+        "params": {
+          "consideration": -2
+        },
+        "face": "normal",
+        "reaction": "（女将さんの笑顔が少しこわばった）",
+        "innerVoice": "（量の話は、今言わなくても…）"
+      }
+    ],
+    "explain": "感想は、料理や器、しつらえのよかったところを具体的に伝える",
+    "reason": "会席料理は量よりも季節感や器との取り合わせを楽しむもの。お店の方への気配りも見られている"
+  },
+  {
+    "id": "wa_13_wagashi",
+    "index": 13,
+    "phase": "after",
+    "courseName": "水菓子",
+    "type": "choice",
+    "promptText": "[[水菓子]]と、[[黒文字]]を添えた和菓子が出てきた。和菓子はどう食べる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_wagashi",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "黒文字で一口大に切り、刺して食べる",
+        "affection": 4,
+        "params": {
+          "elegance": 2
+        },
+        "face": "smile",
+        "reaction": "季節の和菓子、かわいいね。",
+        "innerVoice": "（最後まで所作がきれい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "手でつまんで、そのままかじる",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "（澪さんは黒文字で切っている）",
+        "innerVoice": "（黒文字が添えてあるのにな）"
+      },
+      {
+        "id": "c",
+        "grade": "bad",
+        "label": "黒文字に丸ごと刺して、何口かでかじる",
+        "affection": -7,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "…豪快だね。",
+        "innerVoice": "（一口ずつ切るものなんだけど…）"
+      }
+    ],
+    "explain": "黒文字（楊枝）が添えられた和菓子は、一口大に切ってから刺して食べる",
+    "reason": "丸ごと刺してかじると、形が崩れて見た目がよくない"
+  },
+  {
+    "id": "wa_14_happening_matcha",
+    "index": 14,
+    "phase": "after",
+    "courseName": "ハプニング②",
+    "type": "happening",
+    "promptText": "最後に[[薄茶]]が出された。茶道を習っていた澪さんが、こちらを見ている…！",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_matcha",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "茶碗の正面を避けるよう、少し回してから飲む",
+        "affection": 6,
+        "params": {
+          "composure": 2,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "お茶、習ってたことあるの？",
+        "innerVoice": "（正面を避けてくれた。うれしい）"
+      },
+      {
+        "id": "b",
+        "grade": "ok",
+        "label": "正面を向けたまま、両手で持って飲む",
+        "affection": 1,
+        "params": {
+          "composure": -1
+        },
+        "face": "normal",
+        "reaction": "ふふ、肩の力を抜いて大丈夫だよ。",
+        "innerVoice": "（正面は避けると、もっと素敵なんだけどな）"
+      }
+    ],
+    "explain": "茶碗の正面（絵柄のある面）を避けるため、少し回してから飲む。回し方や回数は流派によって異なる",
+    "reason": "正面はお店（亭主）がお客に向けた一番よい面。そこに口をつけないのが心づかいとされる",
+    "timeLimitSec": 10,
+    "timeoutOption": {
+      "id": "timeout",
+      "grade": "bad",
+      "label": "（時間切れ）固まってしまう",
+      "affection": -5,
+      "params": {
+        "composure": -2
+      },
+      "face": "troubled",
+      "reaction": "…先に飲んでいいよ？",
+      "innerVoice": "（緊張しちゃったかな）"
+    }
+  },
+  {
+    "id": "wa_15a_lid",
+    "index": 15,
+    "phase": "after",
+    "courseName": "退出",
+    "type": "choice",
+    "promptText": "食べ終えた。蓋のある器は、どうしておく？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_leave",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "元のとおりに蓋をしておく",
+        "affection": 2,
+        "params": {
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "ごちそうさまでした。",
+        "innerVoice": "（最後まできれい）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "蓋を裏返したまま、器にかぶせる",
+        "affection": -9,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あ…蓋、裏返しのままだよ。",
+        "innerVoice": "（器に傷がついちゃう…）"
+      }
+    ],
+    "explain": "食べ終えたら、器の蓋は元のとおりに戻しておく",
+    "reason": "蓋を裏返してかぶせると、器や蓋を傷つけるおそれがある"
+  },
+  {
+    "id": "wa_15b_stand",
+    "index": 15,
+    "phase": "after",
+    "courseName": "退出",
+    "type": "choice",
+    "promptText": "席を立つ。どう立ち上がる？",
+    "backgroundId": "washitsu",
+    "encyclopediaId": "w_zabuton",
+    "choices": [
+      {
+        "id": "a",
+        "grade": "best",
+        "label": "座布団から下りてから立ち上がる",
+        "affection": 2,
+        "params": {
+          "composure": 1,
+          "elegance": 1
+        },
+        "face": "smile",
+        "reaction": "いいお店だったね。",
+        "innerVoice": "（最後まで丁寧。また来たいな）"
+      },
+      {
+        "id": "b",
+        "grade": "bad",
+        "label": "座布団の上で、そのまま立ち上がる",
+        "affection": -9,
+        "params": {
+          "elegance": -2
+        },
+        "face": "troubled",
+        "reaction": "あっ、座布団…。",
+        "innerVoice": "（最後に座布団を踏んじゃった…）"
+      }
+    ],
+    "explain": "座布団から下りて、畳の上で立ち上がる",
+    "reason": "座布団の上で立つと、座布団を踏むことになる。座るときと同じく、座布団は踏まない"
+  }
+]

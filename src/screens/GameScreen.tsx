@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import type { AnswerRecord, CharacterData, ChoiceOption, FaceType, SaveData, SceneData, TableItemId } from '../types';
-import { PHASE_LABEL, SCENARIOS } from '../data';
+import type { AnswerRecord, CharacterData, ChoiceOption, FaceType, SaveData, ScenarioData, SceneData, TableItemId } from '../types';
+import { PHASE_LABEL } from '../data';
 import { failsCheckpoint, hearts, rawAffection, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
 import CharacterArt from '../components/CharacterArt';
@@ -9,14 +9,15 @@ import { ConfirmDialog, Hearts, RichText, TimerBar } from '../components/ui';
 
 interface Props {
   character: CharacterData;
+  scenario: ScenarioData;
   save: SaveData;
   onUnlock: (encyclopediaId: string) => void;
   onFinish: (answers: AnswerRecord[], endedEarly: boolean) => void;
   onQuit: () => void;
 }
 
-export default function GameScreen({ character, save, onUnlock, onFinish, onQuit }: Props) {
-  const scenes = SCENARIOS[character.id]!;
+export default function GameScreen({ character, scenario, save, onUnlock, onFinish, onQuit }: Props) {
+  const scenes = scenario.scenes;
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [feedback, setFeedback] = useState<AnswerRecord | null>(null);
@@ -28,7 +29,7 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
   const sameCourse = scenes.filter(s => s.index === scene.index);
   const stepNo = sameCourse.indexOf(scene) + 1;
   const courseCount = scenes[scenes.length - 1].index;
-  const showInner = save.innerVoiceUnlocked.includes(character.id);
+  const showInner = save.innerVoiceUnlocked.includes(scenario.id);
   const timerOn = scene.type === 'happening' && !!scene.timeLimitSec && save.settings.timerEnabled;
 
   const answer = (option: ChoiceOption, timedOut = false) => {
@@ -74,10 +75,10 @@ export default function GameScreen({ character, save, onUnlock, onFinish, onQuit
       <div className={`stage bg-${scene.backgroundId}`}>
         {isTable ? (
           <div className="stage-table">
-            <TableArt items={scene.tableItems ?? []} tappable={tappable} selected={tapSelItem ? [tapSelItem] : []} onTap={onTapItem} />
+            <TableArt table={scene.tableId} items={scene.tableItems ?? []} tappable={tappable} selected={tapSelItem ? [tapSelItem] : []} onTap={onTapItem} />
           </div>
         ) : (
-          <CharacterArt face={face} className={`char face-${face}`} />
+          <CharacterArt face={face} dressColor={scenario.dressColor} className={`char face-${face}`} />
         )}
         {timerOn && !feedback && (
           <div className="stage-timer">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Rank, SaveData } from '../types';
-import { CHARACTERS, ENCYCLOPEDIA, GLOSSARY, allScenes, findScene } from '../data';
+import type { Cuisine, Rank, SaveData, ScenarioData } from '../types';
+import { CHARACTERS, CUISINE_LABEL, ENCYCLOPEDIA, GLOSSARY, SCENARIOS, allScenes, findScene, scenarioOfScene } from '../data';
 import CharacterArt from '../components/CharacterArt';
 import { ConfirmDialog, RichText } from '../components/ui';
 import { Still } from './EndingReview';
@@ -13,35 +13,45 @@ const Head = ({ title, onBack }: { title: string; onBack: () => void }) => (
 export function EncyclopediaScreen({ save, onBack }: { save: SaveData; onBack: () => void }) {
   const [open, setOpen] = useState<string | null>(null);
   const got = ENCYCLOPEDIA.filter(e => save.encyclopediaUnlocked.includes(e.id)).length;
+  const groups: Cuisine[] = ['french', 'washoku'];
   return (
     <div className="screen">
       <Head title="マナー図鑑" onBack={onBack} />
       <p className="lead">ストーリーや練習で出会ったマナーが登録されます。（{got} / {ENCYCLOPEDIA.length}）</p>
-      <div className="enc-list">
-        {ENCYCLOPEDIA.map((e, n) => {
-          const unlocked = save.encyclopediaUnlocked.includes(e.id);
-          const items = allScenes().filter(x => x.encyclopediaId === e.id);
-          return (
-            <div key={e.id} className={`card enc ${unlocked ? '' : 'locked'}`}>
-              <button className="enc-head" disabled={!unlocked} onClick={() => setOpen(open === e.id ? null : e.id)}>
-                <span className="enc-no">No.{String(n + 1).padStart(2, '0')}</span>
-                <span className="enc-title">{unlocked ? e.title : '？？？'}</span>
-                {unlocked && <span className="enc-arrow">{open === e.id ? '−' : '+'}</span>}
-              </button>
-              {unlocked && open === e.id && (
-                <div className="enc-body">
-                  {items.map(s => (
-                    <div key={s.id} className="enc-item">
-                      <p className="miss-correct"><b>正しいマナー</b>{s.explain}</p>
-                      <p className="miss-reason"><b>理由</b>{s.reason}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
+      {groups.map(g => {
+        const list = ENCYCLOPEDIA.filter(e => e.cuisine === g);
+        const gotG = list.filter(e => save.encyclopediaUnlocked.includes(e.id)).length;
+        return (
+          <section key={g} className="enc-group">
+            <h3 className="section-title">{CUISINE_LABEL[g]}のマナー（{gotG} / {list.length}）</h3>
+            <div className="enc-list">
+              {list.map((e, n) => {
+                const unlocked = save.encyclopediaUnlocked.includes(e.id);
+                const items = allScenes().filter(x => x.encyclopediaId === e.id);
+                return (
+                  <div key={e.id} className={`card enc ${unlocked ? '' : 'locked'}`}>
+                    <button className="enc-head" disabled={!unlocked} onClick={() => setOpen(open === e.id ? null : e.id)}>
+                      <span className="enc-no">No.{String(n + 1).padStart(2, '0')}</span>
+                      <span className="enc-title">{unlocked ? e.title : '？？？'}</span>
+                      {unlocked && <span className="enc-arrow">{open === e.id ? '−' : '+'}</span>}
+                    </button>
+                    {unlocked && open === e.id && (
+                      <div className="enc-body">
+                        {items.map(s => (
+                          <div key={s.id} className="enc-item">
+                            <p className="miss-correct"><b>正しいマナー</b>{s.explain}</p>
+                            <p className="miss-reason"><b>理由</b>{s.reason}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
+          </section>
+        );
+      })}
       <h3 className="section-title">用語集</h3>
       <div className="card">
         {GLOSSARY.map(g => (
@@ -54,30 +64,38 @@ export function EncyclopediaScreen({ save, onBack }: { save: SaveData; onBack: (
 
 /* ---------- ギャラリー ---------- */
 export function GalleryScreen({ save, onBack }: { save: SaveData; onBack: () => void }) {
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState<ScenarioData | null>(null);
   const ranks: Rank[] = ['S', 'A', 'B', 'C'];
   return (
     <div className="screen">
       <Head title="ギャラリー" onBack={onBack} />
       {CHARACTERS.map(c => {
-        const got = new Set(save.clearedEndings.filter(e => e.characterId === c.id).map(e => e.rank));
-        const hasStill = save.unlockedStills.includes(c.id);
+        const list = SCENARIOS.filter(sc => sc.characterId === c.id);
         return (
           <div key={c.id} className={`card gallery-card ${c.available ? '' : 'locked'}`}>
             <CharacterArt silhouette={!c.available} face="smile" className="char-thumb" />
             <div className="gallery-info">
               <div className="char-name">{c.available ? c.name : 'Coming Soon'}</div>
-              <div className="rank-row">
-                {ranks.map(r => <span key={r} className={`rank-chip ${got.has(r) ? 'got' : ''}`}>{r}</span>)}
-              </div>
-              {c.available && <button className="btn btn-ghost btn-sm" disabled={!hasStill} onClick={() => setStill(true)}>{hasStill ? 'スチルを見る' : 'スチル（Sランクで解放）'}</button>}
+              {list.map(sc => {
+                const got = new Set(save.clearedEndings.filter(e => e.scenarioId === sc.id).map(e => e.rank));
+                const hasStill = save.unlockedStills.includes(sc.id);
+                return (
+                  <div key={sc.id} className="gallery-row">
+                    <div className="gallery-label">{sc.label}</div>
+                    <div className="rank-row">
+                      {ranks.map(r => <span key={r} className={`rank-chip ${got.has(r) ? 'got' : ''}`}>{r}</span>)}
+                    </div>
+                    <button className="btn btn-ghost btn-sm" disabled={!hasStill} onClick={() => setStill(sc)}>{hasStill ? 'スチルを見る' : 'スチル（Sで解放）'}</button>
+                  </div>
+                );
+              })}
             </div>
           </div>
         );
       })}
       {still && (
-        <div className="sheet-backdrop" onClick={() => setStill(false)}>
-          <div className="still-modal"><Still /><p className="muted center">タップで閉じる</p></div>
+        <div className="sheet-backdrop" onClick={() => setStill(null)}>
+          <div className="still-modal"><Still caption={still.stillCaption} cuisine={still.cuisine} dressColor={still.dressColor} /><p className="muted center">タップで閉じる</p></div>
         </div>
       )}
     </div>
@@ -97,7 +115,7 @@ export function WeakScreen({ save, onRemove, onPractice, onBack }: { save: SaveD
           <button className="btn btn-primary" onClick={onPractice}>苦手リストを練習する（{list.length}問）</button>
           {list.map(s => (
             <article key={s!.id} className="card miss">
-              <div className="miss-head"><span className="miss-scene">場面{s!.index}・{s!.courseName}</span>
+              <div className="miss-head"><span className="miss-scene">{scenarioOfScene(s!.id)?.label}・場面{s!.index}・{s!.courseName}</span>
                 <button className="link-btn" onClick={() => onRemove(s!.id)}>リストから外す</button></div>
               <p className="narration small"><RichText text={s!.promptText} /></p>
               <p className="miss-correct"><b>正しいマナー</b>{s!.explain}</p>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { CharacterData, CharacterId, SaveData } from '../types';
-import { CHARACTERS, PARAM_LABEL } from '../data';
+import type { CharacterId, Rank, SaveData, ScenarioData } from '../types';
+import { CHARACTERS, PARAM_LABEL, SCENARIOS } from '../data';
 import CharacterArt from '../components/CharacterArt';
 
 export type MenuTarget = 'intro' | 'practice' | 'encyclopedia' | 'gallery' | 'weak' | 'sources' | 'settings';
@@ -12,7 +12,7 @@ export function TitleScreen({ save, onGo }: { save: SaveData; onGo: (t: MenuTarg
       <div className="title-hero">
         <div className="title-ornament">— Cours de manières —</div>
         <h1 className="title-main">フルコースの恋、<br />作法はひとくち分</h1>
-        <p className="title-sub">高級フレンチで学ぶ、スマート・ディナー作法</p>
+        <p className="title-sub">フレンチと料亭で学ぶ、スマート・ディナー作法</p>
       </div>
       <nav className="menu">
         <button className="btn btn-primary btn-lg" onClick={() => onGo('intro')}>ストーリーを始める</button>
@@ -29,19 +29,46 @@ export function TitleScreen({ save, onGo }: { save: SaveData; onGo: (t: MenuTarg
   );
 }
 
-export function IntroScreen({ onStart, onBack }: { onStart: (c: CharacterData) => void; onBack: () => void }) {
+const RANK_ORDER: Rank[] = ['S', 'A', 'B', 'C'];
+
+export function IntroScreen({ save, onStart, onBack }: { save: SaveData; onStart: (s: ScenarioData) => void; onBack: () => void }) {
   const [picked, setPicked] = useState<CharacterId | null>(null);
+  const [scenario, setScenario] = useState<ScenarioData | null>(null);
   const [page, setPage] = useState(0);
   const ch = CHARACTERS.find(c => c.id === picked);
 
-  if (ch) {
-    const last = page >= ch.intro.length - 1;
+  if (scenario) {
+    const last = page >= scenario.intro.length - 1;
     return (
-      <div className="screen intro-story" onClick={() => (last ? onStart(ch) : setPage(p => p + 1))}>
+      <div className={`screen intro-story intro-${scenario.cuisine}`} onClick={() => (last ? onStart(scenario) : setPage(p => p + 1))}>
+        <div className="intro-label">{scenario.label}</div>
         <div className="intro-text" key={page}>
-          {ch.intro.slice(0, page + 1).map((l, i) => <p key={i} className={i === page ? 'fade-in' : ''}>{l}</p>)}
+          {scenario.intro.slice(0, page + 1).map((l, i) => <p key={i} className={i === page ? 'fade-in' : ''}>{l}</p>)}
         </div>
         <div className="intro-next">{last ? 'タップしてディナーを始める' : 'タップして次へ ▼'}</div>
+      </div>
+    );
+  }
+
+  if (ch) {
+    const list = SCENARIOS.filter(s => s.characterId === ch.id);
+    return (
+      <div className="screen">
+        <header className="sub-head"><button className="icon-btn" onClick={() => setPicked(null)} aria-label="戻る">←</button><h2>どのお店へ行く？</h2></header>
+        <div className="char-list">
+          {list.map(sc => {
+            const got = save.clearedEndings.filter(e => e.scenarioId === sc.id).map(e => e.rank);
+            const best = RANK_ORDER.find(r => got.includes(r));
+            return (
+              <button key={sc.id} className={`venue-card venue-${sc.cuisine}`} onClick={() => setScenario(sc)}>
+                <div className="venue-label">{sc.label}</div>
+                <div className="venue-name">{sc.venue}</div>
+                <p>{sc.summary}</p>
+                <div className="venue-meta">全{sc.scenes.length}問{best ? `　最高ランク ${best}` : '　未プレイ'}</div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     );
   }

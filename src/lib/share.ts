@@ -3,6 +3,7 @@ import { PARAM_LABEL } from '../data';
 
 export interface ShareInfo {
   characterName: string;
+  scenarioLabel: string;
   rank: Rank;
   typeName: string;
   ratios: Record<ParamKey, number>;
@@ -34,7 +35,7 @@ export async function makeShareImage(info: ShareInfo): Promise<Blob> {
   g.fillStyle = '#e9d8b4'; g.font = `500 40px ${serif}`;
   g.fillText('フルコースの恋、作法はひとくち分', W / 2, 150);
   g.fillStyle = '#f6eee2'; g.font = `500 46px ${serif}`;
-  g.fillText(`${info.characterName}とのディナー`, W / 2, 250);
+  g.fillText(`${info.scenarioLabel}・${info.characterName}とのディナー`, W / 2, 250);
 
   g.fillStyle = '#c9a45c'; g.font = `700 300px ${serif}`;
   g.fillText(info.rank, W / 2, 560);

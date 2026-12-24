@@ -3,14 +3,15 @@ import type { FaceType } from '../types';
 interface Props {
   face?: FaceType;
   silhouette?: boolean;
+  dressColor?: string;
   className?: string;
 }
 
 /** 白石 澪の立ち絵（SVGで描いたオリジナルのイラスト） */
-export default function CharacterArt({ face = 'normal', silhouette = false, className }: Props) {
+export default function CharacterArt({ face = 'normal', silhouette = false, dressColor = '#1f2a44', className }: Props) {
   const c = silhouette
     ? { hair: '#2a2230', hairHi: '#2a2230', skin: '#2a2230', dress: '#2a2230', line: '#2a2230', eye: '#2a2230', cheek: 'transparent', pearl: '#2a2230', gold: '#2a2230' }
-    : { hair: '#2f2226', hairHi: '#4a3338', skin: '#f6dfd0', dress: '#1f2a44', line: '#7a4b45', eye: '#2b1e22', cheek: '#f2a7a0', pearl: '#fbf6ee', gold: '#c9a45c' };
+    : { hair: '#2f2226', hairHi: '#4a3338', skin: '#f6dfd0', dress: dressColor, line: '#7a4b45', eye: '#2b1e22', cheek: '#f2a7a0', pearl: '#fbf6ee', gold: '#c9a45c' };
   return (
     <svg className={className} viewBox="0 0 200 250" role="img" aria-label={silhouette ? '未公開のキャラクター' : `白石 澪（${face === 'smile' ? '笑顔' : face === 'troubled' ? '困り顔' : '普通'}）`}>
       {/* 後ろ髪 */}
