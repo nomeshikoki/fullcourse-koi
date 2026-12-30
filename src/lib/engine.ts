@@ -12,9 +12,14 @@ export function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+/** 好感度の初期値。全問◎でちょうど100になるよう、シナリオごとに自動で決める */
+export function initialAffection(scenes: SceneData[]): number {
+  return 100 - scenes.reduce((t, s) => t + Math.max(...s.choices.filter(c => c.grade === 'best').map(c => c.affection)), 0);
+}
+
 /** 途中では上限・下限で切らない生の好感度 */
-export function rawAffection(answers: AnswerRecord[]): number {
-  return answers.reduce((t, r) => t + r.option.affection, ENDING_RULE.initialAffection);
+export function rawAffection(answers: AnswerRecord[], initial: number): number {
+  return answers.reduce((t, r) => t + r.option.affection, initial);
 }
 export const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
@@ -48,13 +53,13 @@ export function dominantParam(ratios: Record<ParamKey, number>): ParamKey {
 }
 
 /** 中間判定：場面12の最後の問題を終えた時点で、Cなら true */
-export function failsCheckpoint(answers: AnswerRecord[], sceneIndex: number, nextSceneIndex: number | undefined): boolean {
+export function failsCheckpoint(answers: AnswerRecord[], initial: number, sceneIndex: number, nextSceneIndex: number | undefined): boolean {
   return sceneIndex === ENDING_RULE.checkpoint.afterSceneIndex && nextSceneIndex !== sceneIndex
-    && rawAffection(answers) <= ENDING_RULE.checkpoint.cThreshold;
+    && rawAffection(answers, initial) <= ENDING_RULE.checkpoint.cThreshold;
 }
 
-export function finalRank(answers: AnswerRecord[]): Exclude<Rank, 'C'> {
-  const v = clamp(rawAffection(answers));
+export function finalRank(answers: AnswerRecord[], initial: number): Exclude<Rank, 'C'> {
+  const v = clamp(rawAffection(answers, initial));
   if (v >= ENDING_RULE.sThreshold) return 'S';
   if (v >= ENDING_RULE.aThreshold) return 'A';
   return 'B';

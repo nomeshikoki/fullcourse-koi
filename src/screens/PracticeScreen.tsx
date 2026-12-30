@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { ChoiceOption, Cuisine, PhaseType, SaveData, SceneData, TableItemId } from '../types';
-import { CUISINE_LABEL, PHASE_LABEL, SCENARIOS, allScenes, scenarioOfScene } from '../data';
+import type { ChoiceOption, Cuisine, PhaseType, SaveData, SceneData } from '../types';
+import { CUISINE_LABEL, PHASE_LABEL, SCENARIOS, allScenes, scenarioOfScene, uniqueScenes } from '../data';
 import { GRADE_MARK, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
-import TableArt, { positionName } from '../components/TableArt';
+import TableArt from '../components/TableArt';
+import { useTapQuestion } from '../components/TapQuestion';
 import { RichText } from '../components/ui';
 
 type Range = 'all' | 'weak' | PhaseType;
@@ -19,12 +20,10 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
   const [queue, setQueue] = useState<SceneData[] | null>(null);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<ChoiceOption | null>(null);
-  const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
-  const [tapSelItem, setTapSelItem] = useState<TableItemId | null>(null);
   const [score, setScore] = useState(0);
   const [cuisine, setCuisine] = useState<Cuisine>('french');
   const scenesAll = allScenes();
-  const inCuisine = SCENARIOS.filter(sc => sc.cuisine === cuisine).flatMap(sc => sc.scenes);
+  const inCuisine = uniqueScenes(SCENARIOS.filter(sc => sc.cuisine === cuisine).flatMap(sc => sc.scenes));
 
   const start = (r: Range) => {
     const list = r === 'all' ? inCuisine : r === 'weak' ? scenesAll.filter(s => save.weakSceneIds.includes(s.id)) : inCuisine.filter(s => s.phase === r);
@@ -79,14 +78,11 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
 
   const answer = (c: ChoiceOption) => {
     setPicked(c);
-    setTapSel(null);
-    setTapSelItem(null);
     const ok = c.grade === 'best';
     if (ok) setScore(s => s + 1);
     onResult(scene.id, scene.encyclopediaId, ok);
     if (save.settings.soundEnabled) (ok ? sfx.good : c.grade === 'ok' ? sfx.ok : sfx.bad)();
   };
-  const onTap = (id: TableItemId) => { const c = scene.choices.find(x => x.targetItems?.includes(id)); if (c) { setTapSel(c); setTapSelItem(id); } };
 
   return (
     <div className="screen practice">
@@ -97,15 +93,11 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
       </header>
       <div className="card">
         <p className="narration"><RichText text={scene.promptText} /></p>
-        {scene.type === 'table_tap' && (
-          <TableArt table={scene.tableId} items={scene.tableItems ?? []} tappable={picked ? [] : scene.choices.flatMap(c => c.targetItems ?? [])}
-            selected={picked ? picked.targetItems : tapSelItem ? [tapSelItem] : []} onTap={picked ? undefined : onTap} />
+        {scene.type === 'table_tap' && picked && (
+          <TableArt table={scene.tableId} wide={!!scene.pairTap} items={scene.tableItems ?? []} selected={picked.targetItems ?? []} />
         )}
         {!picked && (scene.type === 'table_tap' ? (
-          <div className="tap-confirm">
-            <p className="tap-hint">{tapSel ? <>選択中：<b>{positionName(tapSelItem!, scene.tableItems ?? [])}</b></> : '使うカトラリーをタップしてください。'}</p>
-            <button className="btn btn-primary" disabled={!tapSel} onClick={() => tapSel && answer(tapSel)}>これに決める</button>
-          </div>
+          <PracticeTap key={scene.id} scene={scene} onAnswer={answer} />
         ) : (
           <div className="choices light">
             {choices.map(c => <button key={c.id} className="choice" onClick={() => answer(c)}><RichText text={c.label} /></button>)}
@@ -122,4 +114,10 @@ export default function PracticeScreen({ save, onResult, onBack, initialRange }:
       </div>
     </div>
   );
+}
+
+/** 練習モードのタップ問題（絵と操作をまとめて表示） */
+function PracticeTap({ scene, onAnswer }: { scene: SceneData; onAnswer: (o: ChoiceOption) => void }) {
+  const { art, controls } = useTapQuestion(scene, onAnswer);
+  return <>{art}{controls}</>;
 }

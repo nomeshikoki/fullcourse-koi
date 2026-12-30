@@ -45,6 +45,7 @@ export function positionName(id: TableItemId, items: TableItemId[]): string {
 
 interface Props {
   table?: TableId;
+  wide?: boolean;
   items: TableItemId[];
   selected?: TableItemId[];
   tappable?: TableItemId[];
@@ -77,6 +78,21 @@ const spoon = (x: number) => (
     <ellipse cx={x} cy={128} rx={7.5} ry={14} />
   </g>
 );
+
+/** カトラリーのx座標。wide はカトラリーを選ぶ問題用で、間隔を広げて当たり判定を大きくする */
+const CUTLERY_X = {
+  normal: { fork_appetizer: 50, fork_fish: 74, fork_meat: 98, knife_meat: 262, knife_fish: 286, spoon_soup: 310, knife_appetizer: 335 },
+  wide: { fork_appetizer: 24, fork_fish: 62, fork_meat: 100, knife_meat: 232, knife_fish: 266, spoon_soup: 300, knife_appetizer: 334 },
+} as const;
+type CutleryId = keyof typeof CUTLERY_X.normal;
+const isCutlery = (id: TableItemId): id is CutleryId => id in CUTLERY_X.normal;
+function hitOf(id: TableItemId, wide: boolean) {
+  if (wide && isCutlery(id)) {
+    const w = id.startsWith('fork') ? 38 : 34;
+    return { x: CUTLERY_X.wide[id] - w / 2, y: 100, w, h: 122 };
+  }
+  return HIT[id];
+}
 
 const HIT: Record<TableItemId, { x: number; y: number; w: number; h: number }> = {
   fork_appetizer: { x: 38, y: 104, w: 24, h: 114 },
@@ -179,8 +195,10 @@ function SashimiArt({ placed }: { placed?: TableItemId }) {
 }
 
 /** テーブルセッティングのイラスト。パーツはタップできる */
-export default function TableArt({ table = 'french', items, selected = [], tappable = [], onTap }: Props) {
+export default function TableArt({ table = 'french', wide = false, items, selected = [], tappable = [], onTap }: Props) {
   const has = (id: TableItemId) => items.includes(id);
+  const X = wide ? CUTLERY_X.wide : CUTLERY_X.normal;
+  const plateR = wide ? 44 : 58;
   const cls = (id: TableItemId) => `ti ${selected.includes(id) ? 'ti-selected' : ''}`;
   return (
     <svg className="table-art" viewBox="0 0 360 240" role="img" aria-label={table === 'french' ? 'テーブルセッティング' : table === 'zen' ? 'お膳' : 'お造りの盛り合わせ'}>
@@ -199,16 +217,16 @@ export default function TableArt({ table = 'french', items, selected = [], tappa
       {table === 'french' && (<>
       <rect x="4" y="4" width="352" height="232" rx="14" fill="url(#cloth)" stroke="#d9cbb3" />
       {/* サービスプレート */}
-      <circle cx="180" cy="160" r="58" fill="#fff" stroke="#d8c9ad" strokeWidth="2" />
-      <circle cx="180" cy="160" r="44" fill="none" stroke="#c9a45c" strokeWidth="1.2" />
+      <circle cx="180" cy="160" r={plateR} fill="#fff" stroke="#d8c9ad" strokeWidth="2" />
+      <circle cx="180" cy="160" r={plateR - 14} fill="none" stroke="#c9a45c" strokeWidth="1.2" />
       <g fill="#a9a29a">
-        {has('fork_appetizer') && <g className={cls('fork_appetizer')}>{fork(50)}</g>}
-        {has('fork_fish') && <g className={cls('fork_fish')}>{fork(74)}</g>}
-        {has('fork_meat') && <g className={cls('fork_meat')}>{fork(98)}</g>}
-        {has('knife_meat') && <g className={cls('knife_meat')}>{knife(262, true)}</g>}
-        {has('knife_fish') && <g className={cls('knife_fish')}>{fishKnife(286)}</g>}
-        {has('spoon_soup') && <g className={cls('spoon_soup')}>{spoon(310)}</g>}
-        {has('knife_appetizer') && <g className={cls('knife_appetizer')}>{knife(335)}</g>}
+        {has('fork_appetizer') && <g className={cls('fork_appetizer')}>{fork(X.fork_appetizer)}</g>}
+        {has('fork_fish') && <g className={cls('fork_fish')}>{fork(X.fork_fish)}</g>}
+        {has('fork_meat') && <g className={cls('fork_meat')}>{fork(X.fork_meat)}</g>}
+        {has('knife_meat') && <g className={cls('knife_meat')}>{knife(X.knife_meat, true)}</g>}
+        {has('knife_fish') && <g className={cls('knife_fish')}>{fishKnife(X.knife_fish)}</g>}
+        {has('spoon_soup') && <g className={cls('spoon_soup')}>{spoon(X.spoon_soup)}</g>}
+        {has('knife_appetizer') && <g className={cls('knife_appetizer')}>{knife(X.knife_appetizer)}</g>}
         {has('dessert') && (
           <g className={cls('dessert')}>
             <rect x="146" y="76" width="66" height="3.6" rx="1.8" />
@@ -239,7 +257,7 @@ export default function TableArt({ table = 'french', items, selected = [], tappa
       </>)}
       {/* タップ領域 */}
       {onTap && tappable.filter(has).map(id => {
-        const h = HIT[id];
+        const h = hitOf(id, wide);
         return (
           <rect key={id} x={h.x} y={h.y} width={h.w} height={h.h} rx="6" className="ti-hit"
             role="button" aria-label={positionName(id, items)} data-item={id} tabIndex={0}

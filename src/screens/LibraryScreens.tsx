@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Cuisine, Rank, SaveData, ScenarioData } from '../types';
-import { CHARACTERS, CUISINE_LABEL, ENCYCLOPEDIA, GLOSSARY, SCENARIOS, allScenes, findScene, scenarioOfScene } from '../data';
+import { CHARACTERS, CUISINE_LABEL, ENCYCLOPEDIA, GLOSSARY, SCENARIOS, allScenes, findScene, scenarioOfScene, uniqueScenes } from '../data';
 import CharacterArt from '../components/CharacterArt';
 import { ConfirmDialog, RichText } from '../components/ui';
 import { Still } from './EndingReview';
@@ -27,7 +27,7 @@ export function EncyclopediaScreen({ save, onBack }: { save: SaveData; onBack: (
             <div className="enc-list">
               {list.map((e, n) => {
                 const unlocked = save.encyclopediaUnlocked.includes(e.id);
-                const items = allScenes().filter(x => x.encyclopediaId === e.id);
+                const items = uniqueScenes(allScenes().filter(x => x.encyclopediaId === e.id));
                 return (
                   <div key={e.id} className={`card enc ${unlocked ? '' : 'locked'}`}>
                     <button className="enc-head" disabled={!unlocked} onClick={() => setOpen(open === e.id ? null : e.id)}>
@@ -73,7 +73,7 @@ export function GalleryScreen({ save, onBack }: { save: SaveData; onBack: () => 
         const list = SCENARIOS.filter(sc => sc.characterId === c.id);
         return (
           <div key={c.id} className={`card gallery-card ${c.available ? '' : 'locked'}`}>
-            <CharacterArt silhouette={!c.available} face="smile" className="char-thumb" />
+            <CharacterArt variant={c.art} silhouette={!c.available} face="smile" className="char-thumb" />
             <div className="gallery-info">
               <div className="char-name">{c.available ? c.name : 'Coming Soon'}</div>
               {list.map(sc => {
@@ -95,7 +95,7 @@ export function GalleryScreen({ save, onBack }: { save: SaveData; onBack: () => 
       })}
       {still && (
         <div className="sheet-backdrop" onClick={() => setStill(null)}>
-          <div className="still-modal"><Still caption={still.stillCaption} cuisine={still.cuisine} dressColor={still.dressColor} /><p className="muted center">タップで閉じる</p></div>
+          <div className="still-modal"><Still caption={still.stillCaption} cuisine={still.cuisine} dressColor={still.dressColor} variant={CHARACTERS.find(c => c.id === still.characterId)?.art} /><p className="muted center">タップで閉じる</p></div>
         </div>
       )}
     </div>

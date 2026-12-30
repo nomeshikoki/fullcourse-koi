@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { AnswerRecord, SaveData, ScenarioData } from './types';
 import { CHARACTERS, findScenario } from './data';
-import { clamp, dominantParam, finalRank, paramRatios, rawAffection } from './lib/engine';
+import { clamp, dominantParam, finalRank, initialAffection, paramRatios, rawAffection } from './lib/engine';
 import { clearSave, initialSave, loadSave, writeSave } from './lib/save';
 import { GlossaryProvider } from './components/ui';
 import { IntroScreen, TitleScreen, type MenuTarget } from './screens/TitleIntro';
@@ -34,8 +34,9 @@ export default function App() {
   const finish = (scenario: ScenarioData, answers: AnswerRecord[], endedEarly: boolean) => {
     const { characterId, id: scenarioId } = scenario;
     const ratios = paramRatios(answers, scenario.scenes);
-    const rank = endedEarly ? 'C' : finalRank(answers);
-    const result: PlayResult = { scenarioId, characterId, answers, rank, dominant: dominantParam(ratios), ratios, finalAffection: clamp(rawAffection(answers)), endedEarly };
+    const initial = initialAffection(scenario.scenes);
+    const rank = endedEarly ? 'C' : finalRank(answers, initial);
+    const result: PlayResult = { scenarioId, characterId, answers, rank, dominant: dominantParam(ratios), ratios, finalAffection: clamp(rawAffection(answers, initial)), endedEarly };
     update(s => ({
       ...s,
       clearedEndings: [...s.clearedEndings, { scenarioId, characterId, rank, clearedAt: new Date().toISOString() }],

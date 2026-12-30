@@ -260,3 +260,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .gallery-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 6px; border-top: 1px dashed var(--line); }
 .gallery-label { font-size: .85rem; font-weight: 700; min-width: 4.5em; }
 .enc-group { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- 主人公の選択 ---------- */
+.hero-card { text-align: left; border-radius: 16px; padding: 18px 16px; cursor: pointer; border: 1.5px solid var(--wine); background: var(--paper); display: flex; flex-direction: column; gap: 4px; }
+.hero-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.hero-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--wine); }
+.hero-female { border-color: #b5566a; }
+.hero-female .hero-title { color: #a3405a; }
+
+/* ---------- カトラリーを1本ずつ選ぶ ---------- */
+.pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pick { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 10px; font-size: .82rem; color: var(--muted); line-height: 1.4; min-height: 58px; }
+.pick span { display: block; font-size: .72rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.pick.on { border-style: solid; border-color: var(--gold); background: #fbf3e2; color: var(--wine); font-weight: 700; }
+.ti-selected { transform: translateY(-5px); transition: transform .15s; }
+.reaction-narr { background: rgba(255,255,255,.6); border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 0 10px 10px 0; color: var(--muted); }

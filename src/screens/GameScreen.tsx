@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { AnswerRecord, CharacterData, ChoiceOption, FaceType, SaveData, ScenarioData, SceneData, TableItemId } from '../types';
+import type { AnswerRecord, CharacterData, ChoiceOption, FaceType, SaveData, ScenarioData, SceneData } from '../types';
 import { PHASE_LABEL } from '../data';
-import { failsCheckpoint, hearts, rawAffection, shuffle } from '../lib/engine';
+import { failsCheckpoint, hearts, initialAffection, rawAffection, shuffle } from '../lib/engine';
 import { sfx } from '../lib/sound';
 import CharacterArt from '../components/CharacterArt';
-import TableArt, { positionName } from '../components/TableArt';
+import { useTapQuestion } from '../components/TapQuestion';
 import { ConfirmDialog, Hearts, RichText, TimerBar } from '../components/ui';
 
 interface Props {
@@ -18,11 +18,10 @@ interface Props {
 
 export default function GameScreen({ character, scenario, save, onUnlock, onFinish, onQuit }: Props) {
   const scenes = scenario.scenes;
+  const initial = useMemo(() => initialAffection(scenes), [scenes]);
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [feedback, setFeedback] = useState<AnswerRecord | null>(null);
-  const [tapSel, setTapSel] = useState<ChoiceOption | null>(null);
-  const [tapSelItem, setTapSelItem] = useState<TableItemId | null>(null);
   const [quitAsk, setQuitAsk] = useState(false);
   const scene: SceneData = scenes[idx];
   const choices = useMemo(() => shuffle(scene.choices), [scene]);
@@ -37,14 +36,12 @@ export default function GameScreen({ character, scenario, save, onUnlock, onFini
     const rec: AnswerRecord = { sceneId: scene.id, option, timedOut };
     setAnswers(a => [...a, rec]);
     setFeedback(rec);
-    setTapSel(null);
-    setTapSelItem(null);
     onUnlock(scene.encyclopediaId);
     if (save.settings.soundEnabled) (option.grade === 'best' ? sfx.good : option.grade === 'ok' ? sfx.ok : sfx.bad)();
   };
 
   const next = () => {
-    if (failsCheckpoint(answers, scene.index, scenes[idx + 1]?.index)) return onFinish(answers, true);
+    if (failsCheckpoint(answers, initial, scene.index, scenes[idx + 1]?.index)) return onFinish(answers, true);
     if (idx === scenes.length - 1) return onFinish(answers, false);
     setFeedback(null);
     setIdx(i => i + 1);
@@ -53,12 +50,7 @@ export default function GameScreen({ character, scenario, save, onUnlock, onFini
   const face: FaceType = feedback?.option.face ?? 'normal';
   const isTable = scene.type === 'table_tap' && !feedback;
 
-  const onTapItem = (id: TableItemId) => {
-    if (save.settings.soundEnabled) sfx.tap();
-    const c = scene.choices.find(ch => ch.targetItems?.includes(id));
-    if (c) { setTapSel(c); setTapSelItem(id); }
-  };
-  const tappable = scene.choices.flatMap(c => c.targetItems ?? []);
+  const tapQ = useTapQuestion(scene, o => answer(o), () => { if (save.settings.soundEnabled) sfx.tap(); });
 
   return (
     <div className="screen game">
@@ -68,17 +60,17 @@ export default function GameScreen({ character, scenario, save, onUnlock, onFini
           <span className="progress-num">{scene.index}/{courseCount}{sameCourse.length > 1 && <small>　（{stepNo}/{sameCourse.length}問目）</small>}</span>
           <span className="progress-phase">{PHASE_LABEL[scene.phase]}・{scene.courseName}</span>
         </div>
-        <Hearts value={hearts(rawAffection(answers))} />
+        <Hearts value={hearts(rawAffection(answers, initial))} />
       </header>
       <div className="progress-bar"><div style={{ width: `${((idx + (feedback ? 1 : 0)) / scenes.length) * 100}%` }} /></div>
 
       <div className={`stage bg-${scene.backgroundId}`}>
         {isTable ? (
           <div className="stage-table">
-            <TableArt table={scene.tableId} items={scene.tableItems ?? []} tappable={tappable} selected={tapSelItem ? [tapSelItem] : []} onTap={onTapItem} />
+            {tapQ.art}
           </div>
         ) : (
-          <CharacterArt face={face} dressColor={scenario.dressColor} className={`char face-${face}`} />
+          <CharacterArt variant={character.art} face={face} dressColor={scenario.dressColor} className={`char face-${face}`} />
         )}
         {timerOn && !feedback && (
           <div className="stage-timer">
@@ -93,10 +85,7 @@ export default function GameScreen({ character, scenario, save, onUnlock, onFini
           <>
             <p className="narration"><RichText text={scene.promptText} /></p>
             {scene.type === 'table_tap' ? (
-              <div className="tap-confirm">
-                <p className="tap-hint">{tapSel ? <>選択中：<b>{positionName(tapSelItem!, scene.tableItems ?? [])}</b></> : 'テーブルの絵から、使うカトラリーをタップしてください。'}</p>
-                <button className="btn btn-primary" disabled={!tapSel} onClick={() => tapSel && answer(tapSel)}>これに決める</button>
-              </div>
+              tapQ.controls
             ) : (
               <div className="choices">
                 {choices.map(c => (
@@ -108,10 +97,14 @@ export default function GameScreen({ character, scenario, save, onUnlock, onFini
         ) : (
           <>
             <p className="your-choice">あなた：<RichText text={feedback.option.label} /></p>
-            <div className="speech">
-              <span className="speech-name">{character.name}</span>
-              <p>「{feedback.option.reaction}」</p>
-            </div>
+            {feedback.option.reaction.startsWith('（') ? (
+              <p className="narration reaction-narr">{feedback.option.reaction.replace(/^（|）$/g, '')}</p>
+            ) : (
+              <div className="speech">
+                <span className="speech-name">{character.name}</span>
+                <p>「{feedback.option.reaction}」</p>
+              </div>
+            )}
             {showInner && feedback.option.innerVoice && (
               <div className="inner-voice"><span>本音</span>{feedback.option.innerVoice}</div>
             )}

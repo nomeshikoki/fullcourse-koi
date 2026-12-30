@@ -17,7 +17,7 @@ export interface PlayResult {
   endedEarly: boolean;
 }
 
-export function Still({ caption, cuisine, dressColor }: { caption: string; cuisine: Cuisine; dressColor: string }) {
+export function Still({ caption, cuisine, dressColor, variant = 'mio' }: { caption: string; cuisine: Cuisine; dressColor: string; variant?: 'mio' | 'minato' }) {
   const night = cuisine === 'washoku' ? ['#14203a', '#3a3a5a'] : ['#1b1a3a', '#5a2a3c'];
   return (
     <div className="still">
@@ -47,7 +47,7 @@ export function Still({ caption, cuisine, dressColor }: { caption: string; cuisi
           </>
         )}
       </svg>
-      <CharacterArt face="smile" dressColor={dressColor} className="still-char" />
+      <CharacterArt variant={variant} face="smile" dressColor={dressColor} className="still-char" />
       <div className="still-caption">{caption}</div>
     </div>
   );
@@ -61,7 +61,7 @@ export function EndingScreen({ result, onNext }: { result: PlayResult; onNext: (
   return (
     <div className={`screen ending rank-${result.rank}`}>
       <div className="ending-rank">ENDING <b>{result.rank}</b></div>
-      {result.rank === 'S' ? <Still caption={sc.stillCaption} cuisine={sc.cuisine} dressColor={sc.dressColor} /> : <div className={`ending-stage ending-${sc.cuisine}`}><CharacterArt face={face} dressColor={sc.dressColor} className="char" /></div>}
+      {result.rank === 'S' ? <Still caption={sc.stillCaption} cuisine={sc.cuisine} dressColor={sc.dressColor} variant={ch.art} /> : <div className={`ending-stage ending-${sc.cuisine}`}><CharacterArt variant={ch.art} face={face} dressColor={sc.dressColor} className="char" /></div>}
       <div className="dialog">
         <div className="speech"><span className="speech-name">{ch.name}</span><p>「{line}」</p></div>
         <p className="narration">{sc.endingScenes[result.rank]}</p>

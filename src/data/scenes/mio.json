@@ -308,7 +308,7 @@
     "phase": "appetizer",
     "courseName": "アミューズ",
     "type": "table_tap",
-    "promptText": "最初の一皿、[[アミューズ・ブーシュ]]が運ばれてきた。どの[[カトラリー]]を使う？ テーブルの絵をタップしよう。",
+    "promptText": "最初の一皿、[[アミューズ・ブーシュ]]が運ばれてきた。どの[[カトラリー]]を使う？ フォークとナイフ（スプーン）を1本ずつタップしよう。",
     "backgroundId": "table",
     "encyclopediaId": "cutlery_order",
     "tableItems": [
@@ -328,11 +328,7 @@
       {
         "id": "a",
         "grade": "best",
-        "label": "一番外側のナイフとフォーク",
-        "targetItems": [
-          "fork_appetizer",
-          "knife_appetizer"
-        ],
+        "label": "一番外側のフォークとナイフ",
         "affection": 5,
         "params": {
           "elegance": 2
@@ -343,85 +339,48 @@
       },
       {
         "id": "b",
-        "grade": "bad",
-        "label": "一番内側のナイフとフォーク",
-        "targetItems": [
-          "fork_meat",
-          "knife_meat"
-        ],
-        "affection": -6,
+        "grade": "ok",
+        "label": "片方だけ外側のカトラリー",
+        "affection": -3,
         "params": {
-          "elegance": -2
+          "elegance": -1
         },
-        "face": "troubled",
-        "reaction": "…あれ、それって最後のお肉用じゃない？",
-        "innerVoice": "（あとでお肉のとき、困らないかな…）"
+        "face": "normal",
+        "reaction": "…あれ、片方だけ内側の使ってる？",
+        "innerVoice": "（惜しい。両方とも外側からなんだけどな）"
       },
       {
         "id": "c",
         "grade": "bad",
-        "label": "スープ用のスプーン",
-        "targetItems": [
-          "spoon_soup"
-        ],
+        "label": "外側ではないフォークとナイフ",
         "affection": -6,
         "params": {
           "elegance": -2
         },
         "face": "troubled",
-        "reaction": "スープはまだ来てないよ？",
-        "innerVoice": "（スプーンで食べる料理じゃないんだけどな…）"
-      },
-      {
-        "id": "d",
-        "grade": "bad",
-        "label": "魚用のナイフとフォーク",
-        "targetItems": [
-          "fork_fish",
-          "knife_fish"
-        ],
-        "affection": -6,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "それ、たぶん魚料理用だよ？",
-        "innerVoice": "（順番がずれちゃうな…）"
-      },
-      {
-        "id": "e",
-        "grade": "bad",
-        "label": "皿の奥のデザート用カトラリー",
-        "targetItems": [
-          "dessert"
-        ],
-        "affection": -6,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "それはデザート用だよ。",
-        "innerVoice": "（いきなりデザート用…？）"
-      },
-      {
-        "id": "f",
-        "grade": "bad",
-        "label": "パン皿とバターナイフ",
-        "targetItems": [
-          "bread",
-          "butter_knife"
-        ],
-        "affection": -6,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "それはパン用のナイフだよ。",
-        "innerVoice": "（アミューズにバターナイフ…）"
+        "reaction": "…それ、あとの料理用じゃない？",
+        "innerVoice": "（あとでお肉のとき、困らないかな…）"
       }
     ],
-    "explain": "カトラリーは外側から順に使う",
-    "reason": "料理が出てくる順番に合わせて、外側から並べられているため"
+    "explain": "カトラリーは外側から順に使う。最初の料理は、一番外側のフォークとナイフ",
+    "reason": "料理が出てくる順番に合わせて、外側から並べられているため",
+    "pairTap": {
+      "left": [
+        "fork_appetizer",
+        "fork_fish",
+        "fork_meat"
+      ],
+      "right": [
+        "knife_appetizer",
+        "spoon_soup",
+        "knife_fish",
+        "knife_meat"
+      ],
+      "answer": [
+        "fork_appetizer",
+        "knife_appetizer"
+      ]
+    }
   },
   {
     "index": 6,
@@ -646,7 +605,7 @@
     "phase": "main",
     "courseName": "魚料理",
     "type": "table_tap",
-    "promptText": "魚料理（[[ポワソン]]）は、真鯛のポワレ。ソースがたっぷりかかっている。どのカトラリーを使う？",
+    "promptText": "魚料理（[[ポワソン]]）は、真鯛のポワレ。ソースがたっぷりかかっている。フォークとナイフ（スプーン）を1本ずつタップしよう。",
     "backgroundId": "table",
     "encyclopediaId": "fish",
     "tableItems": [
@@ -663,11 +622,7 @@
       {
         "id": "a",
         "grade": "best",
-        "label": "魚用のナイフ（[[フィッシュスプーン]]）とフォーク",
-        "targetItems": [
-          "fork_fish",
-          "knife_fish"
-        ],
+        "label": "魚用のフォークとナイフ（フィッシュスプーン）",
         "affection": 4,
         "params": {
           "elegance": 2
@@ -678,12 +633,20 @@
       },
       {
         "id": "b",
+        "grade": "ok",
+        "label": "片方だけ魚用のカトラリー",
+        "affection": -3,
+        "params": {
+          "elegance": -1
+        },
+        "face": "normal",
+        "reaction": "あれ、片方はお肉用じゃない？",
+        "innerVoice": "（惜しい。どっちも魚用を使うんだけどな）"
+      },
+      {
+        "id": "c",
         "grade": "bad",
-        "label": "肉用のギザギザしたナイフとフォーク",
-        "targetItems": [
-          "fork_meat",
-          "knife_meat"
-        ],
+        "label": "肉用のフォークとナイフ",
         "affection": -7,
         "params": {
           "elegance": -2
@@ -691,41 +654,24 @@
         "face": "troubled",
         "reaction": "あ、身が崩れちゃったね…。",
         "innerVoice": "（それ、お肉用なんだけどな）"
-      },
-      {
-        "id": "c",
-        "grade": "bad",
-        "label": "皿の奥のデザート用カトラリー",
-        "targetItems": [
-          "dessert"
-        ],
-        "affection": -7,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "それ、デザート用だよ？",
-        "innerVoice": "（デザートはまだずっと先…）"
-      },
-      {
-        "id": "d",
-        "grade": "bad",
-        "label": "パン皿とバターナイフ",
-        "targetItems": [
-          "bread",
-          "butter_knife"
-        ],
-        "affection": -7,
-        "params": {
-          "elegance": -2
-        },
-        "face": "troubled",
-        "reaction": "それ、バター用のナイフだよ？",
-        "innerVoice": "（魚をバターナイフで…？）"
       }
     ],
     "explain": "魚料理には魚用のナイフか、フィッシュスプーン（ソーススプーン）を使う",
-    "reason": "魚は身がやわらかく、肉用ナイフでは崩れやすい。フィッシュスプーンならソースもすくえる"
+    "reason": "魚は身がやわらかく、肉用ナイフでは崩れやすい。フィッシュスプーンならソースもすくえる",
+    "pairTap": {
+      "left": [
+        "fork_fish",
+        "fork_meat"
+      ],
+      "right": [
+        "knife_fish",
+        "knife_meat"
+      ],
+      "answer": [
+        "fork_fish",
+        "knife_fish"
+      ]
+    }
   },
   {
     "id": "mio_10_sorbet",

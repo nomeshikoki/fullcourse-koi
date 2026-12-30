@@ -4,9 +4,10 @@ export type ParamKey = 'elegance' | 'consideration' | 'composure';
 export type PhaseType = 'intro' | 'appetizer' | 'main' | 'after';
 export type Grade = 'best' | 'ok' | 'bad'; // ◎ / △ / ×
 export type Rank = 'S' | 'A' | 'B' | 'C';
-export type CharacterId = 'mio' | 'hina' | 'rei';
+export type CharacterId = 'mio' | 'hina' | 'rei' | 'minato' | 'kaito' | 'shun';
+export type Protagonist = 'male' | 'female';
 export type Cuisine = 'french' | 'washoku';
-export type ScenarioId = 'mio_french' | 'mio_washoku';
+export type ScenarioId = 'mio_french' | 'mio_washoku' | 'minato_french' | 'minato_washoku';
 export type TableId = 'french' | 'zen' | 'sashimi';
 
 /** テーブルのイラスト上のパーツ */
@@ -42,6 +43,8 @@ export interface SceneData {
   backgroundId: string;
   tableId?: TableId; // table_tap時の絵（省略時はフレンチのテーブル）
   tableItems?: TableItemId[]; // table_tap時に表示するパーツ
+  /** フォークとナイフ（スプーン）を1本ずつ選ぶ問題。両方正解で◎、片方で△、両方違えば× */
+  pairTap?: { left: TableItemId[]; right: TableItemId[]; answer: [TableItemId, TableItemId] };
   timeLimitSec?: number;
   timeoutOption?: ChoiceOption;
   choices: ChoiceOption[];
@@ -58,6 +61,9 @@ export interface CharacterData {
   profile: string;
   focusParam: ParamKey;
   available: boolean;
+  /** このキャラが相手役になる主人公 */
+  forProtagonist: Protagonist;
+  art: 'mio' | 'minato';
 }
 
 /** 1回のディナー（キャラ × お店）のシナリオ */
@@ -77,7 +83,6 @@ export interface ScenarioData {
 }
 
 export interface EndingRule {
-  initialAffection: number;
   checkpoint: { afterSceneIndex: number; cThreshold: number };
   sThreshold: number;
   aThreshold: number;

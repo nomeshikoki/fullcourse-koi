@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CharacterId, Rank, SaveData, ScenarioData } from '../types';
+import type { CharacterId, Protagonist, Rank, SaveData, ScenarioData } from '../types';
 import { CHARACTERS, PARAM_LABEL, SCENARIOS } from '../data';
 import CharacterArt from '../components/CharacterArt';
 
@@ -32,6 +32,7 @@ export function TitleScreen({ save, onGo }: { save: SaveData; onGo: (t: MenuTarg
 const RANK_ORDER: Rank[] = ['S', 'A', 'B', 'C'];
 
 export function IntroScreen({ save, onStart, onBack }: { save: SaveData; onStart: (s: ScenarioData) => void; onBack: () => void }) {
+  const [hero, setHero] = useState<Protagonist | null>(null);
   const [picked, setPicked] = useState<CharacterId | null>(null);
   const [scenario, setScenario] = useState<ScenarioData | null>(null);
   const [page, setPage] = useState(0);
@@ -73,13 +74,32 @@ export function IntroScreen({ save, onStart, onBack }: { save: SaveData; onStart
     );
   }
 
+  if (!hero) {
+    return (
+      <div className="screen">
+        <header className="sub-head"><button className="icon-btn" onClick={onBack} aria-label="戻る">←</button><h2>主人公を選ぶ</h2></header>
+        <p className="lead">問題の多くは共通です。女性の主人公には、バッグの置き場所や口紅、香水など、女性ならではの場面が加わります。</p>
+        <div className="char-list">
+          <button className="hero-card" onClick={() => setHero('male')}>
+            <div className="hero-title">男性の主人公</div>
+            <p>お相手：白石 澪 ほか</p>
+          </button>
+          <button className="hero-card hero-female" onClick={() => setHero('female')}>
+            <div className="hero-title">女性の主人公</div>
+            <p>お相手：朝倉 湊 ほか</p>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="screen">
-      <header className="sub-head"><button className="icon-btn" onClick={onBack} aria-label="戻る">←</button><h2>今日のお相手</h2></header>
+      <header className="sub-head"><button className="icon-btn" onClick={() => setHero(null)} aria-label="戻る">←</button><h2>今日のお相手</h2></header>
       <div className="char-list">
-        {CHARACTERS.map(c => (
+        {CHARACTERS.filter(c => c.forProtagonist === hero).map(c => (
           <button key={c.id} className={`char-card ${c.available ? '' : 'locked'}`} disabled={!c.available} onClick={() => setPicked(c.id)}>
-            <CharacterArt silhouette={!c.available} face="smile" className="char-thumb" />
+            <CharacterArt variant={c.art} silhouette={!c.available} face="smile" className="char-thumb" />
             <div className="char-info">
               <div className="char-name">{c.name}<span className="char-reading">{c.reading}</span></div>
               <p>{c.profile}</p>
